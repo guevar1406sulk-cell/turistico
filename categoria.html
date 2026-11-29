@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lugares de Iquitos por categoría: hospedaje, recreación, restaurantes y mercados.">
+<title>Lugares por categoría | Iquitos Turístico</title>
+<style>
+  :root{
+    --verde:#0B6B3A;--verde-medio:#159457;--verde-claro:#E8F6ED;
+    --rojo:#D62828;--rojo-claro:#FDECEC;--amarillo:#F4C430;--amarillo-claro:#FFF7DC;
+    --blanco:#fff;--texto:#173B2B;--muted:#5B7567;--borde:#E4EEE7;
+    --sombra:0 12px 30px rgba(11,107,58,.10);--radio:18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:"Segoe UI",Roboto,Inter,system-ui,-apple-system,sans-serif;color:var(--texto);background:linear-gradient(rgba(247,251,248,.94),rgba(247,251,248,.94)),url("assets/fondo-historia.jpg") center top/cover fixed no-repeat,#F7FBF8;line-height:1.55;}
+  a{color:inherit;text-decoration:none;}
+  button,input{font:inherit;}
+  img{max-width:100%;display:block;}
+  .container{width:min(1120px,92%);margin:0 auto;}
+
+  .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--borde);}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--verde);font-size:1.05rem;}
+  .logo-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--verde),var(--verde-medio));display:grid;place-items:center;color:var(--amarillo);}
+  .nav-links{display:flex;gap:16px;align-items:center;font-size:.9rem;font-weight:600;flex-wrap:wrap;}
+  .nav-links a:hover{color:var(--verde-medio);}
+  .flecha{width:42px;height:42px;flex:none;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center;font-size:1.35rem;font-weight:800;box-shadow:0 6px 14px rgba(11,107,58,.25);transition:transform .15s ease;}
+  .flecha:hover{transform:translateX(-3px);background:var(--verde-medio);}
+  .volver-flotante{position:fixed;left:18px;bottom:18px;z-index:80;display:inline-flex;align-items:center;gap:6px;background:var(--verde);color:#fff;border-radius:999px;padding:11px 16px;font-weight:800;font-size:.86rem;box-shadow:0 10px 24px rgba(0,0,0,.22);transition:transform .15s ease;}
+  .volver-flotante:hover{transform:translateY(-3px);background:var(--verde-medio);}
+
+  .hero-cat{
+    position:relative;overflow:hidden;color:#fff;
+    background:
+      linear-gradient(90deg,rgba(5,52,30,.66) 0%,rgba(7,74,40,.4) 48%,rgba(7,90,49,.16) 100%),
+      linear-gradient(180deg,rgba(0,0,0,.03),rgba(0,0,0,.16)),
+      url("assets/fondo-historia.jpg") center 55%/cover no-repeat;
+    padding:54px 0 50px;
+  }
+  .hero-cat::before{content:"";position:absolute;inset:0;background:url("assets/hero.jpg") center/cover no-repeat;opacity:.1;mix-blend-mode:screen;}
+  .hero-inner{position:relative;z-index:2;display:flex;align-items:center;gap:24px;flex-wrap:wrap;}
+  .cat-emoji{font-size:4.2rem;line-height:1;filter:drop-shadow(0 6px 12px rgba(0,0,0,.3));}
+  .hero-copy{flex:1;min-width:260px;}
+  .kicker{display:inline-block;background:rgba(244,196,48,.95);color:#3b2f00;font-weight:800;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:12px;}
+  .hero-cat h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.12;margin:0 0 10px;text-shadow:0 4px 16px rgba(0,0,0,.5);}
+  .hero-cat p{max-width:680px;margin:0;opacity:.98;font-size:1.05rem;text-shadow:0 3px 10px rgba(0,0,0,.55);}
+  .count-pill{margin-top:18px;display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 15px;font-weight:800;}
+
+  main{padding:34px 0 60px;}
+  .cat-links{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;}
+  .cat-links a{border:1px solid var(--borde);background:#fff;border-radius:999px;padding:8px 14px;font-size:.86rem;font-weight:700;color:var(--muted);}
+  .cat-links a:hover{border-color:var(--verde-medio);color:var(--verde);}
+  .cat-links a.activo{background:var(--verde);border-color:var(--verde);color:#fff;}
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:22px;}
+  .search-box{flex:1;min-width:240px;display:flex;gap:8px;background:#fff;padding:7px;border:1px solid var(--borde);border-radius:999px;box-shadow:var(--sombra);}
+  .search-box input{flex:1;border:0;outline:0;padding:10px 14px;color:var(--texto);min-width:0;background:transparent;}
+  .back{font-size:.9rem;font-weight:800;color:var(--verde);}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .card{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 14px rgba(11,107,58,.05);transition:transform .18s ease,box-shadow .18s ease;}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--sombra);}
+  .card-media{height:176px;position:relative;display:grid;place-items:center;overflow:hidden;}
+  .card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;}
+  .media-emoji{font-size:3.4rem;filter:drop-shadow(0 6px 8px rgba(0,0,0,.12));}
+  .media-hospedaje{background:linear-gradient(135deg,#DFF3E6,#A8DCBE);}
+  .media-recreativo{background:linear-gradient(135deg,#FFF1C4,#F7D778);}
+  .media-restaurantes{background:linear-gradient(135deg,#FADCDC,#F3B0B0);}
+  .media-mercados{background:linear-gradient(135deg,#E1EEFF,#B9D6F5);}
+  .card-body{padding:18px;display:flex;flex-direction:column;gap:9px;flex:1;}
+  .badges{display:flex;gap:6px;flex-wrap:wrap;}
+  .badge{font-size:.7rem;font-weight:800;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.03em;}
+  .badge-hospedaje{background:var(--verde-claro);color:var(--verde);}
+  .badge-recreativo{background:var(--amarillo-claro);color:#7A5A00;}
+  .badge-restaurantes{background:var(--rojo-claro);color:var(--rojo);}
+  .badge-mercados{background:#E8F1FF;color:#1D5CA8;}
+  .badge-nuevo{background:var(--verde);color:#fff;}
+  .card h3{margin:0;font-size:1.12rem;}
+  .card .dir,.card .by{margin:0;font-size:.82rem;color:var(--muted);}
+  .card .desc{margin:0;font-size:.92rem;flex:1;}
+  .card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+  .card-actions a,.card-actions button{font-size:.78rem;font-weight:700;padding:8px 11px;border-radius:10px;border:1px solid var(--borde);background:#fff;color:var(--verde);cursor:pointer;}
+  .card-actions a:hover,.card-actions button:hover{background:var(--verde-claro);}
+  .card-actions .btn-wa{border-color:#25D366;color:#128C7E;}
+  .card-actions .btn-del{border-color:#F3C2C2;color:var(--rojo);}
+  .vacio{grid-column:1/-1;text-align:center;padding:50px 20px;background:#fff;border:1px dashed var(--borde);border-radius:var(--radio);color:var(--muted);}
+  .cta{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:linear-gradient(135deg,var(--verde-oscuro,#145A32),var(--verde));color:#fff;border-radius:var(--radio);padding:26px;margin-top:36px;}
+  .cta a{background:var(--amarillo);color:#3b2f00;font-weight:800;border-radius:999px;padding:12px 20px;}
+  .despedida{background:var(--verde-claro);border:1px solid var(--borde);border-radius:var(--radio);padding:30px 22px;margin:28px 0;text-align:center;color:var(--verde);}
+  .despedida p{margin:0 0 12px;font-size:1.08rem;font-weight:700;}
+  .despedida a{display:inline-block;background:var(--amarillo);color:#3B2F00;font-weight:800;border-radius:999px;padding:11px 20px;}
+  footer{background:#173B2B;color:rgba(255,255,255,.85);padding:24px 0;text-align:center;font-size:.86rem;}
+  @media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:680px){.nav-links{display:none;}.grid{grid-template-columns:1fr;}.hero-cat{padding:40px 0;}.cat-emoji{font-size:3rem;}.toolbar{flex-direction:column;align-items:stretch;}.search-box{width:100%;}}
+</style>
+<link rel="stylesheet" href="chat.css">
+<link rel="stylesheet" href="mapa.css">
+<link rel="stylesheet" href="tema.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="flecha" href="index.html" aria-label="Volver a la página principal" title="Volver al inicio">←</a>
+    <a class="logo" href="index.html"><span class="logo-mark">🌿</span> Iquitos Turístico</a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="index.html#categorias" data-i18n="nav.cat">Categorías</a>
+      <a href="registro.html" target="_blank" rel="noopener" data-i18n="nav.publicar">Registro de negocios</a>
+      <a href="historia.html" data-i18n="nav.historia">Historia</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero-cat">
+  <div class="container hero-inner">
+    <div class="cat-emoji" id="cat-emoji" aria-hidden="true">🛏️</div>
+    <div class="hero-copy">
+      <span class="kicker" data-i18n="catpage.sub">Página de categoría</span>
+      <h1 id="cat-title">Hospedaje</h1>
+      <p id="cat-desc">Hoteles, hostales y alojamientos para descansar en Iquitos.</p>
+      <span class="count-pill"><b id="cat-count">0</b> <span data-i18n="catpage.count">lugares</span></span>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="container">
+    <div class="cat-links" id="cat-links" aria-label="Otras categorías">
+      <a href="categoria.html#cat=hospedaje" data-cat-link="hospedaje">🛏️ <span data-i18n="filter.hospedaje">Hospedaje</span></a>
+      <a href="categoria.html#cat=recreativo" data-cat-link="recreativo">🎡 <span data-i18n="filter.recreativo">Recreativo</span></a>
+      <a href="categoria.html#cat=restaurantes" data-cat-link="restaurantes">🍽️ <span data-i18n="filter.restaurantes">Restaurantes</span></a>
+      <a href="categoria.html#cat=mercados" data-cat-link="mercados">🛒 <span data-i18n="filter.mercados">Mercados</span></a>
+      <a href="categoria.html#cat=todos" data-cat-link="todos">🌎 <span data-i18n="catpage.all">Todos los lugares</span></a>
+    </div>
+
+    <div class="toolbar">
+      <a class="back" href="index.html" data-i18n="catpage.back">← Volver a la guía</a>
+      <label class="search-box">
+        <input id="buscador-cat" type="search" data-i18n-placeholder="catpage.search" placeholder="Buscar dentro de esta categoría..." aria-label="Buscar lugares">
+      </label>
+    </div>
+
+    <div class="grid" id="grid" aria-live="polite"></div>
+
+    <div class="cta">
+      <div>
+        <h2 data-i18n="catpage.publish" style="margin:0 0 6px;font-size:1.25rem;">¿Tienes un negocio aquí? Regístrate gratis →</h2>
+        <p style="margin:0;opacity:.9;" data-i18n="catpage.aviso">💡 Los negocios que registres aparecen aquí en tu navegador.</p>
+      </div>
+      <a href="registro.html" target="_blank" rel="noopener">Ir al registro</a>
+    </div>
+  </div>
+
+  <section class="container despedida" id="despedida">
+    <p>🌿 Es un gusto tenerte aquí con nosotros. Que tu visita a Iquitos sea inolvidable.</p>
+    <a href="registro.html" target="_blank" rel="noopener">Registra tu negocio gratis</a>
+  </section>
+</main>
+
+<footer>
+  <div class="container" data-i18n="footer.bottom">Iquitos Turístico · Una guía para descubrir y crecer</div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#173B2B;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s ease;z-index:120;"></div>
+<a class="volver-flotante" href="index.html" aria-label="Volver a la guía">← Volver</a>
+
+<script src="datos.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var I18N = window.I18N || {};
+  var CATS = window.CATS || {};
+  var BASE = window.BASE || [];
+  var KEY = "iquitos_turistico_lugares_v1";
+  var LANG = "es";
+  var IMG_POR_CATEGORIA = {
+    hospedaje: "assets/hotel-doubletree.jpg",
+    recreativo: "assets/recreo-malecon.jpg",
+    restaurantes: "assets/comida-juane.jpg",
+    mercados: "assets/mercado-wong.jpg"
+  };
+
+  var hash = String(location.hash || "").replace(/^#/, "");
+  var params = new URLSearchParams(hash || location.search.replace(/^\?/, ""));
+  var cat = String(params.get("cat") || "todos").toLowerCase();
+  if (cat !== "todos" && !CATS[cat]) cat = "todos";
+  var q = String(params.get("q") || "");
+
+  var INFO = {
+    todos:        { emoji:"🌎", descKey:"catpage.all" },
+    hospedaje:    { emoji:CATS.hospedaje.emoji, descKey:"catpage.hospedaje" },
+    recreativo:   { emoji:CATS.recreativo.emoji, descKey:"catpage.recreativo" },
+    restaurantes: { emoji:CATS.restaurantes.emoji, descKey:"catpage.restaurantes" },
+    mercados:     { emoji:CATS.mercados.emoji, descKey:"catpage.mercados" }
+  };
+
+  var grid = document.getElementById("grid");
+  var toastEl = document.getElementById("toast");
+  var toastTimer;
+  var extra = [];
+  try { var raw = localStorage.getItem(KEY); var data = raw ? JSON.parse(raw) : []; extra = Array.isArray(data) ? data : []; } catch (e) { extra = []; }
+
+  function mergeNuevo(p) {
+    var rawNew = p.get("new"); if (!rawNew) return;
+    try {
+      var obj = JSON.parse(rawNew);
+      if (obj && obj.nombre && obj.categoria && !extra.some(function (l) { return String(l.id) === String(obj.id); })) {
+        extra.unshift(obj); guardar();
+      }
+    } catch (e) {}
+  }
+  mergeNuevo(params);
+
+  function t(key) {
+    var d = I18N[LANG] || I18N.es || {};
+    if (d[key] != null) return d[key];
+    var es = I18N.es || {};
+    return es[key] != null ? es[key] : key;
+  }
+  function catLabel(c) { return (CATS[c] && CATS[c].label[LANG]) || (CATS[c] && CATS[c].label.es) || c; }
+  function escapeHtml(v) { return String(v == null ? "" : v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+  function urlSegura(u) {
+    if (!u) return "";
+    try {
+      if (/^data:image\/(jpeg|png|webp);base64,[a-z0-9+/=]+$/i.test(u)) return escapeHtml(u);
+      var url = new URL(u, document.baseURI);
+      var ok = url.protocol === "http:" || url.protocol === "https:" || url.protocol === "file:" || url.protocol === "oc-preview:";
+      return ok ? escapeHtml(u) : "";
+    } catch (e) { return ""; }
+  }
+  function onlyDigits(s) { return String(s || "").replace(/\D/g,""); }
+  function guardar() { try { localStorage.setItem(KEY, JSON.stringify(extra)); } catch (e) {} }
+  function toast(msg) {
+    clearTimeout(toastTimer);
+    toastEl.textContent = msg;
+    toastEl.style.opacity = "1";
+    toastEl.style.transform = "translateX(-50%) translateY(0)";
+    toastTimer = setTimeout(function () { toastEl.style.opacity = "0"; toastEl.style.transform = "translateX(-50%) translateY(20px)"; }, 3200);
+  }
+  function todosLosLugares() { return extra.concat(BASE); }
+
+  function tarjeta(l) {
+    var c = CATS[l.categoria] || CATS.recreativo;
+    var imgFallback = IMG_POR_CATEGORIA[l.categoria] || "assets/galeria-rio.jpg";
+    var img = urlSegura(l.imagen) || imgFallback;
+    var dir = String(l.direccion || "");
+    var datosMapa = encodeURIComponent([l.nombre || "Lugar de Iquitos", dir || "Iquitos, Perú", l.categoria || "todos"].join("|"));
+    var wa = onlyDigits(l.contacto);
+    if (wa.charAt(0) === "0") wa = wa.slice(1);
+    if (wa.length > 9) wa = wa.slice(-9);
+    var desc = LANG === "en" && l.descEn ? l.descEn : l.descripcion;
+    var email = String(l.email || "").trim();
+    return '<article class="card">' +
+      '<div class="card-media media-' + escapeHtml(l.categoria) + '">' +
+        '<span class="media-emoji" aria-hidden="true">' + c.emoji + '</span>' +
+        '<img src="' + img + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + imgFallback + '\'">' +
+      '</div><div class="card-body">' +
+        '<div class="badges"><span class="badge badge-' + escapeHtml(l.categoria) + '">' + c.emoji + ' ' + escapeHtml(catLabel(l.categoria)) + '</span>' +
+        (l.verificado ? '<span class="badge badge-nuevo">' + t("badge.verificado") + '</span>' : '<span class="badge badge-nuevo">' + t("badge.nuevo") + '</span>') + '</div>' +
+        '<h3>' + escapeHtml(l.nombre) + '</h3>' +
+        '<p class="dir">📍 ' + escapeHtml(l.direccion || "Iquitos, Perú") + '</p>' +
+        '<p class="desc">' + escapeHtml(desc) + '</p>' +
+        (l.responsable ? '<p class="by">👤 ' + escapeHtml(l.responsable) + '</p>' : '') +
+        '<div class="card-actions"><button type="button" data-mapa="' + datosMapa + '">' + t("map.btn") + '</button>' +
+        (l.web ? '<a href="' + escapeHtml(l.web) + '" target="_blank" rel="noopener">' + t("web.btn") + '</a>' : '') +
+        (wa.length === 9 ? '<a class="btn-wa" href="https://wa.me/51' + wa + '" target="_blank" rel="noopener">' + t("wa.btn") + '</a>' : '') +
+        (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '<a href="mailto:' + escapeHtml(email) + '">' + t("email.btn") + '</a>' : '') +
+        (l.id ? '<button type="button" class="btn-del" data-eliminar="' + escapeHtml(l.id) + '">' + t("del.btn") + '</button>' : '') +
+        '</div></div></article>';
+  }
+
+  function render() {
+    var lista = todosLosLugares().filter(function (l) {
+      var okCat = cat === "todos" || l.categoria === cat;
+      var texto = ((l.nombre || "") + " " + (l.direccion || "") + " " + (l.descripcion || "") + " " + (l.descEn || "") + " " + catLabel(l.categoria) + " " + (l.responsable || "")).toLowerCase();
+      return okCat && (!q.trim() || texto.indexOf(q.trim().toLowerCase()) !== -1);
+    });
+    grid.innerHTML = lista.length ? lista.map(tarjeta).join("")
+      : '<div class="vacio"><h3>' + t("empty.title") + '</h3><p>' + t("empty.desc") + '</p></div>';
+    document.getElementById("cat-count").textContent = lista.length;
+  }
+
+  function pintarCabecera() {
+    var info = INFO[cat] || INFO.todos;
+    document.getElementById("cat-emoji").textContent = info.emoji;
+    document.getElementById("cat-title").textContent = cat === "todos" ? t("nav.lugares") : catLabel(cat);
+    document.getElementById("cat-desc").textContent = t(info.descKey);
+    document.title = (cat === "todos" ? t("nav.lugares") : catLabel(cat)) + " | Iquitos Turístico";
+    document.querySelectorAll("[data-cat-link]").forEach(function (a) {
+      a.classList.toggle("activo", a.dataset.catLink === cat);
+    });
+  }
+
+  function applyI18n() {
+    document.documentElement.lang = LANG;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) { el.placeholder = t(el.dataset.i18nPlaceholder); });
+    pintarCabecera();
+    render();
+  }
+
+  var buscador = document.getElementById("buscador-cat");
+  buscador.value = q;
+  buscador.addEventListener("input", function (e) { q = e.target.value; render(); });
+
+  window.addEventListener("hashchange", function () {
+    var p = new URLSearchParams(String(location.hash || "").replace(/^#/, ""));
+    cat = String(p.get("cat") || "todos").toLowerCase();
+    if (cat !== "todos" && !CATS[cat]) cat = "todos";
+    q = String(p.get("q") || "");
+    mergeNuevo(p);
+    buscador.value = q;
+    applyI18n();
+  });
+
+  grid.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-eliminar]"); if (!btn) return;
+    if (!window.confirm(t("toast.confirm"))) return;
+    extra = extra.filter(function (l) { return String(l.id) !== String(btn.dataset.eliminar); });
+    guardar(); render(); toast(t("toast.deleted"));
+  });
+
+  applyI18n();
+})();
+</script>
+<script src="mapa.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>
