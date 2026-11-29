@@ -1,0 +1,137 @@
+/* ============================================================
+   Tema "Río Amazonas" — Iquitos Turístico
+   ARCHIVO REVERSIBLE: para volver al diseño anterior, borra la
+   línea <link rel="stylesheet" href="tema.css"> de las páginas.
+   Las fotos de los lugares NO se cambian. Solo el encabezado de la portada
+   usa iquitos-malecon-atardecer.jpg con velo degradado suave.
+   Categorías: hero-iquitos.jpg. Historia: fondo-historia.jpg.
+   El río del contenido se deja intacto.
+   ============================================================ */
+
+:root{
+  --verde:#0C5C66;          /* verde profundo del río */
+  --verde-medio:#12A3A3;    /* turquesa */
+  --verde-claro:#E3F3F2;    /* agua clara */
+  --verde-oscuro:#08434B;
+  --rojo:#E4573D;           /* coral */
+  --rojo-claro:#FDEBE6;
+  --rojo-oscuro:#B63B27;
+  --amarillo:#EDA62E;       /* dorado */
+  --amarillo-claro:#FFF0D2;
+  --amarillo-suave:#FFF0D2;
+  --blanco:#FFFFFF;
+  --crema:#F1F8F8;          /* ya no es beige */
+  --texto:#143B44;
+  --texto-suave:#55757B;
+  --muted:#587A80;
+  --borde:#D7E7E7;
+  --sombra:0 2px 5px rgba(12,92,102,.06),0 14px 28px rgba(12,92,102,.10);
+  --radio:8px;              /* cuadros más cuadrados y elegantes */
+}
+
+/* --- Fondos: encabezado suavizado + río tenue en la parte blanca --- */
+body{
+  background:
+    linear-gradient(rgba(255,255,255,.70),rgba(255,255,255,.70)),
+    url("assets/fondo-rio-suave.jpg") center top/cover fixed no-repeat,#FFFFFF;
+}
+/* Solo portada: paisaje oscuro, visible pero no nítido, con degradé. */
+.hero-portada{
+  background:
+    linear-gradient(90deg,rgba(6,42,48,.68) 0%,rgba(9,70,76,.46) 55%,rgba(12,92,102,.34) 100%),
+    #0B3540;
+}
+.hero-portada::before{
+  content:"";position:absolute;inset:0;z-index:0;
+  background:url("assets/iquitos-malecon-atardecer.jpg") center/cover no-repeat;
+  filter:blur(.8px) brightness(.70) saturate(1);
+  transform:scale(1.04);
+  opacity:.98;
+  mix-blend-mode:normal;
+}
+/* Categorías se quedan como estaban. */
+.hero-cat{
+  background:
+    linear-gradient(180deg,rgba(5,42,50,.58),rgba(5,42,50,.46)),
+    url("assets/hero-iquitos.jpg") center 52%/cover no-repeat;
+}
+.hero-cat::before{background:none!important;opacity:0!important;}
+.eyebrow{background:rgba(6,52,60,.55);}
+.kicker{background:rgba(237,166,46,.95);color:#3b2f00;}
+.historia{background:linear-gradient(180deg,var(--blanco) 0%,var(--crema) 100%);}
+.info-section.alt{background:linear-gradient(180deg,#FFFFFF 0%,var(--crema) 100%);}
+.recomendaciones{background:linear-gradient(180deg,#F1F8F8 0%,#FFFFFF 100%);}
+.nav{background:rgba(255,255,255,.96);}
+.badge{background:rgba(237,166,46,.95);color:#3b2f00;}
+
+/* --- Botones y acentos --- */
+.btn-primary{background:var(--rojo);box-shadow:0 8px 18px rgba(228,87,61,.24);}
+.btn-primary:hover{background:var(--rojo-oscuro);}
+.btn-green{background:var(--verde);box-shadow:0 8px 18px rgba(12,92,102,.24);}
+.btn-ghost{color:var(--verde);border-color:var(--verde);}
+.flecha,.volver-flotante{box-shadow:0 6px 14px rgba(12,92,102,.26);}
+.btn-history{background:var(--amarillo);color:#4a3400;}
+.modal-backdrop{background:rgba(6,52,60,.68);}
+.modal-volver:hover{background:var(--verde-claro);}
+.despedida a:hover{background:var(--amarillo);filter:brightness(.96);}
+footer{background:var(--verde-oscuro);color:#DCEFEE;}
+footer a:hover{color:var(--amarillo);}
+#toast{background:var(--verde-oscuro)!important;}
+
+/* --- Tarjetas: bordes definidos, esquinas cuadradas, toque superior --- */
+.cat-card,.galeria-item,.card,.form-card,.vacio,.publicado,.preview-card,
+.despedida,.paso,.modal-card,.modal-photos img,.vista-previa,.rec-card{
+  border-radius:var(--radio);
+}
+.cat-card,.galeria-item,.card,.form-card,.preview-card,.rec-card{
+  border:1px solid var(--borde);
+}
+.card{
+  border-top:3px solid var(--verde);
+  box-shadow:0 2px 4px rgba(12,92,102,.05),0 12px 26px rgba(12,92,102,.09);
+}
+.card:hover{box-shadow:0 6px 10px rgba(12,92,102,.08),0 18px 34px rgba(12,92,102,.14);}
+.cat-card:hover,.cat-card.active,.galeria-item:hover{border-color:var(--verde-medio);}
+.cat-card .icon,.cat-logo,.logo-mark{border-radius:8px;}
+.card-actions a,.card-actions button{border-radius:6px;}
+.media-hospedaje{background:linear-gradient(135deg,#DCEFEE,#A8D8D6);}
+.media-recreativo{background:linear-gradient(135deg,#FFF0D2,#F5CE7E);}
+.media-restaurantes{background:linear-gradient(135deg,#FCE3DC,#F4B7A7);}
+.media-mercados{background:linear-gradient(135deg,#E2F0F7,#BBD8E6);}
+.icon.mercados,.badge-mercados{background:#E2F0F7;color:#1D5C78;}
+.badge-recreativo{color:#7A5300;}
+.publicar{background:linear-gradient(135deg,var(--verde-claro),#fff 55%,var(--amarillo-claro));}
+.aviso{background:var(--verde-claro);}
+.campo input,.campo select,.campo textarea{background:#FBFEFF;}
+.modal-card{border-radius:12px;}
+
+/* --- Historia: tarjetas y etiquetas --- */
+.tag-verde{background:var(--verde-claro);color:var(--verde-oscuro);}
+.tag-rojo{background:var(--rojo-claro);color:var(--rojo-oscuro);}
+.modal-dialog{border-radius:12px;}
+
+/* --- Chat Yaku --- */
+#ia-boton{background:linear-gradient(135deg,var(--verde),var(--verde-medio));box-shadow:0 10px 26px rgba(12,92,102,.35);}
+#ia-boton:hover{box-shadow:0 14px 30px rgba(12,92,102,.45);}
+.ia-panel{border-radius:12px;border-color:var(--borde);box-shadow:0 18px 50px rgba(8,67,75,.26);}
+.ia-head{background:linear-gradient(135deg,var(--verde),var(--verde-medio));}
+.ia-mensajes{background:#F3F9F9;}
+.ia-msg{border-radius:10px;}
+.ia-msg.bot{border-color:var(--borde);}
+.ia-msg.user{background:var(--verde);}
+.ia-msg a{color:var(--verde);}
+.ia-msg.user a{color:var(--amarillo-claro);}
+.ia-typing i{background:var(--verde-medio);}
+.ia-chips{border-top-color:var(--borde);}
+.ia-chips button{border-color:var(--borde);background:var(--verde-claro);color:var(--verde);}
+.ia-chips button:hover{background:#CFE9E7;}
+.ia-form input:focus{border-color:var(--verde-medio);box-shadow:0 0 0 2px var(--verde-claro);}
+.ia-form button{background:var(--rojo);}
+.ia-form button:hover{background:var(--rojo-oscuro);}
+
+/* --- Ventanita del mapa --- */
+.mapa-dialog{border-radius:12px;}
+.mapa-head{background:linear-gradient(90deg,var(--verde),var(--verde-medio));}
+.mapa-cerrar{background:var(--amarillo);color:#4a3400;}
+.mapa-retry{border-color:var(--verde);background:var(--verde-claro);color:var(--verde);}
+@media(max-width:560px){.mapa-dialog{border-radius:10px;}}
