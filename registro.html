@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Registra tu negocio en Iquitos: hospedaje, restaurante, recreación o mercado. Sube tu foto y publícalo gratis.">
+<title>Registro de negocios | Iquitos Turístico</title>
+<style>
+  :root{
+    --verde:#0B6B3A;--verde-medio:#159457;--verde-claro:#E8F6ED;
+    --rojo:#D62828;--rojo-claro:#FDECEC;--amarillo:#F4C430;--amarillo-claro:#FFF7DC;
+    --blanco:#fff;--texto:#173B2B;--muted:#5B7567;--borde:#E3EDE6;
+    --sombra:0 12px 30px rgba(11,107,58,.10);--radio:18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:"Segoe UI",Roboto,Inter,system-ui,-apple-system,sans-serif;color:var(--texto);background:linear-gradient(rgba(247,251,248,.94),rgba(247,251,248,.94)),url("assets/fondo-historia.jpg") center top/cover fixed no-repeat,#F7FBF8;line-height:1.55;}
+  a{color:inherit;text-decoration:none;}
+  button,input,select,textarea{font:inherit;}
+  img{max-width:100%;display:block;}
+  .container{width:min(1120px,92%);margin:0 auto;}
+
+  .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--borde);}
+  .nav{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap;}
+  .flecha{width:42px;height:42px;flex:none;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center;font-size:1.35rem;font-weight:800;box-shadow:0 6px 14px rgba(11,107,58,.25);transition:transform .15s ease;}
+  .flecha:hover{transform:translateX(-3px);background:var(--verde-medio);}
+  .volver-flotante{position:fixed;left:18px;bottom:18px;z-index:80;display:inline-flex;align-items:center;gap:6px;background:var(--verde);color:#fff;border-radius:999px;padding:11px 16px;font-weight:800;font-size:.86rem;box-shadow:0 10px 24px rgba(0,0,0,.22);transition:transform .15s ease;}
+  .volver-flotante:hover{transform:translateY(-3px);background:var(--verde-medio);}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--verde);font-size:1.05rem;}
+  .logo-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--verde),var(--verde-medio));display:grid;place-items:center;color:var(--amarillo);}
+  .nav-links{display:flex;gap:16px;align-items:center;font-size:.9rem;font-weight:600;margin-left:auto;flex-wrap:wrap;}
+  .nav-links a:hover{color:var(--verde-medio);}
+
+  main{padding:44px 0 64px;}
+  .hero-reg{text-align:center;margin-bottom:30px;}
+  .tagline{color:var(--rojo);font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;}
+  .hero-reg h1{font-size:clamp(2rem,4.4vw,3rem);color:var(--verde);margin:8px 0 10px;line-height:1.15;}
+  .hero-reg p{color:var(--muted);max-width:700px;margin:0 auto;}
+  .form-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:start;}
+  .pasos{display:grid;gap:14px;}
+  .paso{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--borde);border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(11,107,58,.04);}
+  .paso .num{width:36px;height:36px;flex:none;border-radius:50%;background:var(--rojo);color:#fff;display:grid;place-items:center;font-weight:800;}
+  .paso h3{margin:0 0 4px;font-size:1rem;}
+  .paso p{margin:0;color:var(--muted);font-size:.9rem;}
+  .aviso{font-size:.8rem;color:var(--muted);background:#F6F9F7;border-left:4px solid var(--verde-medio);padding:10px 12px;border-radius:8px;margin-top:16px;}
+  .form-card{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:26px;box-shadow:var(--sombra);}
+  .campo{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+  .campo label{font-size:.88rem;font-weight:700;}
+  .campo input,.campo select,.campo textarea{border:1px solid var(--borde);border-radius:12px;padding:12px 14px;background:#FCFEFD;color:var(--texto);}
+  .campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--verde-medio);outline:2px solid var(--verde-claro);}
+  .campo textarea{min-height:100px;resize:vertical;}
+  .fila{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer;transition:transform .15s ease;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn-green{background:var(--verde);color:#fff;box-shadow:0 8px 18px rgba(11,107,58,.22);}
+  .foto-opciones{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+  .foto-opciones input[type="url"]{flex:1;min-width:220px;}
+  .btn-subir{background:var(--amarillo);color:#5A4300;border-radius:999px;padding:12px 16px;font-weight:800;cursor:pointer;white-space:nowrap;}
+  .vista-previa{width:100%;max-height:220px;object-fit:cover;border-radius:14px;border:1px solid var(--borde);margin-top:10px;}
+  .ayuda{color:var(--muted);font-size:.78rem;}
+  .publicado{background:var(--verde-claro);border:1px solid var(--borde);border-radius:var(--radio);padding:28px;margin:8px auto 44px;}
+  .publicado-head{text-align:center;margin-bottom:20px;}
+  .publicado-head h2{color:var(--verde);margin:6px 0;font-size:1.5rem;}
+  .publicado-head p{color:var(--muted);margin:0;}
+  .preview-card{display:grid;grid-template-columns:280px 1fr;gap:22px;background:#fff;border:1px solid var(--borde);border-radius:18px;overflow:hidden;box-shadow:var(--sombra);}
+  .preview-card img{width:100%;height:100%;min-height:230px;object-fit:cover;}
+  .preview-body{padding:22px;}
+  .preview-body h3{margin:8px 0;font-size:1.3rem;color:var(--verde);}
+  .preview-body p{margin:6px 0;color:var(--muted);}
+  .preview-badge{display:inline-block;background:var(--verde-claro);color:var(--verde);font-size:.72rem;font-weight:800;border-radius:999px;padding:4px 10px;text-transform:uppercase;}
+  .publicado-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
+  .publicado-actions a,.publicado-actions button{border:0;border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer;background:var(--verde);color:#fff;}
+  .publicado-actions button{background:#fff;color:var(--verde);border:1px solid var(--verde);}
+  .despedida{background:var(--verde-claro);border:1px solid var(--borde);border-radius:var(--radio);padding:30px 24px;margin:8px 0 44px;text-align:center;color:var(--verde);}
+  .despedida p{margin:0 0 14px;font-size:1.08rem;font-weight:700;}
+  .despedida a{display:inline-block;background:var(--amarillo);color:#3B2F00;font-weight:800;border-radius:999px;padding:11px 20px;}
+  footer{background:#173B2B;color:rgba(255,255,255,.85);padding:24px 0;text-align:center;font-size:.86rem;}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,150%);background:var(--verde);color:#fff;padding:13px 20px;border-radius:999px;font-weight:700;box-shadow:0 12px 28px rgba(0,0,0,.2);z-index:100;transition:transform .25s ease;max-width:90vw;text-align:center;}
+  .toast.visible{transform:translate(-50%,0);}
+  @media(max-width:900px){.form-wrap{grid-template-columns:1fr;}.preview-card{grid-template-columns:1fr;}.preview-card img{height:220px;min-height:0;}}
+  @media(max-width:560px){.fila{grid-template-columns:1fr;}.nav-links{display:none;}.form-card{padding:20px;}.volver-flotante{left:12px;bottom:12px;}}
+</style>
+<link rel="stylesheet" href="chat.css">
+<link rel="stylesheet" href="mapa.css">
+<link rel="stylesheet" href="tema.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="flecha" href="index.html" aria-label="Volver a la página principal" title="Volver al inicio">←</a>
+    <a class="logo" href="index.html"><span class="logo-mark">🌿</span> Iquitos Turístico</a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="index.html#categorias">Categorías</a>
+      <a href="categoria.html#cat=todos" target="_blank" rel="noopener">Lugares</a>
+      <a href="historia.html">Historia</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="hero-reg">
+      <span class="tagline">Para emprendedores y negocios</span>
+      <h1>Registro de negocios en Iquitos</h1>
+      <p>Completa el registro con tu nombre, tu correo y los datos del negocio. Tu lugar aparecerá en su página de categoría con botones para abrirlo en el mapa y contactarte.</p>
+    </div>
+
+    <div class="form-wrap">
+      <div>
+        <div class="pasos">
+          <div class="paso"><span class="num">1</span><div><h3>Completa el registro</h3><p>Tu nombre, email, nombre del negocio, categoría, dirección, descripción y foto.</p></div></div>
+          <div class="paso"><span class="num">2</span><div><h3>Revisa y comparte</h3><p>Verás exactamente cómo queda tu publicación y podrás abrirla en su categoría.</p></div></div>
+        </div>
+        <p class="aviso">💡 Tu negocio se guarda en este dispositivo. Vuelve cuando quieras para verlo o actualizarlo.</p>
+      </div>
+
+      <form class="form-card" id="form-publicar">
+        <div class="campo">
+          <label for="p-responsable">Tu nombre *</label>
+          <input id="p-responsable" name="responsable" required maxlength="70" placeholder="Ej.: María Pérez" autocomplete="name">
+        </div>
+        <div class="campo">
+          <label for="p-email">Tu email *</label>
+          <input id="p-email" name="email" type="email" required maxlength="90" placeholder="Ej.: maria@correo.com" autocomplete="email">
+        </div>
+        <div class="campo">
+          <label for="p-nombre">Nombre del negocio o lugar *</label>
+          <input id="p-nombre" name="nombre" required maxlength="70" placeholder="Ej.: Hospedaje El Viajero">
+        </div>
+        <div class="fila">
+          <div class="campo">
+            <label for="p-categoria">Categoría *</label>
+            <select id="p-categoria" name="categoria" required>
+              <option value="">Selecciona una categoría</option>
+              <option value="hospedaje">🛏️ Hospedaje</option>
+              <option value="recreativo">🎡 Centro recreativo</option>
+              <option value="restaurantes">🍽️ Restaurante</option>
+              <option value="mercados">🛒 Mercado o mini market</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="p-contacto">WhatsApp (opcional)</label>
+            <input id="p-contacto" name="contacto" inputmode="tel" placeholder="987 654 321">
+          </div>
+        </div>
+        <div class="campo">
+          <label for="p-direccion">Dirección o zona *</label>
+          <input id="p-direccion" name="direccion" required maxlength="100" placeholder="Ej.: Av. La Marina, Belén, Iquitos">
+        </div>
+        <div class="campo">
+          <label for="p-descripcion">Descripción *</label>
+          <textarea id="p-descripcion" name="descripcion" required maxlength="300" placeholder="Cuéntanos qué hace especial tu lugar..."></textarea>
+        </div>
+        <div class="campo">
+          <label for="p-imagen">Foto del lugar (opcional)</label>
+          <div class="foto-opciones">
+            <input id="p-imagen" name="imagen" type="url" placeholder="Pega aquí el enlace de tu foto">
+            <label class="btn-subir" for="p-archivo">📷 Elegir foto</label>
+            <input id="p-archivo" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          </div>
+          <img id="vista-previa" class="vista-previa" alt="Vista previa de la foto de tu negocio" hidden>
+          <small class="ayuda">Puedes subir una foto desde tu celular o pegar un enlace. Se mostrará en tu publicación.</small>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-green" type="submit">Registrar negocio 🚀</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <section class="container publicado" id="publicado" hidden aria-live="polite">
+    <div class="publicado-head">
+      <span class="tagline">Tu publicación</span>
+      <h2>Así se verá tu negocio en la guía</h2>
+      <p>Revisa lo que registraste y compártelo cuando quieras.</p>
+    </div>
+    <article class="preview-card">
+      <img id="pub-img" alt="Foto del negocio publicado">
+      <div class="preview-body">
+        <span class="preview-badge" id="pub-cat"></span>
+        <h3 id="pub-nombre"></h3>
+        <p id="pub-dir"></p>
+        <p id="pub-desc"></p>
+        <p id="pub-resp"></p>
+        <div class="publicado-actions">
+          <a id="pub-link" href="#" target="_blank" rel="noopener">Ver en mi categoría →</a>
+          <button type="button" id="pub-otro">Registrar otro negocio</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="container despedida" id="despedida">
+    <p>🌿 Es un gusto tenerte aquí con nosotros. Que tu visita a Iquitos sea inolvidable.</p>
+    <a href="index.html">Volver a la guía</a>
+  </section>
+</main>
+
+<footer>
+  <div class="container">Iquitos Turístico · Una guía para descubrir y crecer</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<a class="volver-flotante" href="index.html" aria-label="Volver a la guía">← Volver</a>
+
+<script src="datos.js"></script>
+<script>
+(function () {
+  "use strict";
+  var KEY = "iquitos_turistico_lugares_v1";
+  var CATS = window.CATS || {};
+  var IMG_POR_CATEGORIA = {
+    hospedaje: "assets/hotel-doubletree.jpg",
+    recreativo: "assets/recreo-malecon.jpg",
+    restaurantes: "assets/comida-juane.jpg",
+    mercados: "assets/mercado-wong.jpg"
+  };
+  var toastEl = document.getElementById("toast");
+  var toastTimer;
+  var fotoSubida = "";
+  var procesandoFoto = false;
+
+  var form = document.getElementById("form-publicar");
+  var inputImagen = document.getElementById("p-imagen");
+  var inputArchivo = document.getElementById("p-archivo");
+  var vistaPrevia = document.getElementById("vista-previa");
+  var botonEnviar = form.querySelector('button[type="submit"]');
+  var publicado = document.getElementById("publicado");
+
+  function toast(msg) {
+    clearTimeout(toastTimer);
+    toastEl.textContent = msg;
+    toastEl.classList.add("visible");
+    toastTimer = setTimeout(function () { toastEl.classList.remove("visible"); }, 3800);
+  }
+  function urlSegura(u) {
+    if (!u) return "";
+    if (/^data:image\/(jpeg|png|webp);base64,[a-z0-9+/=]+$/i.test(u)) return u;
+    try {
+      var url = new URL(u, document.baseURI);
+      var ok = url.protocol === "http:" || url.protocol === "https:" || url.protocol === "file:" || url.protocol === "oc-preview:";
+      return ok ? u : "";
+    } catch (e) { return ""; }
+  }
+  function leer() {
+    try { var raw = localStorage.getItem(KEY); var data = raw ? JSON.parse(raw) : []; return Array.isArray(data) ? data : []; }
+    catch (e) { return []; }
+  }
+  function guardar(lugar) {
+    var extra = leer();
+    extra.unshift(lugar);
+    try { localStorage.setItem(KEY, JSON.stringify(extra)); return { ok:true, lugar:lugar, guardado:true }; }
+    catch (e) {
+      var sinFoto = Object.assign({}, lugar, { imagen:"" });
+      extra[0] = sinFoto;
+      try { localStorage.setItem(KEY, JSON.stringify(extra)); return { ok:false, lugar:sinFoto, guardado:true }; }
+      catch (e2) { return { ok:false, lugar:sinFoto, guardado:false }; }
+    }
+  }
+  function comprimirFoto(file) {
+    return new Promise(function (resolve, reject) {
+      if (!file || !/^image\/(jpeg|png|webp)$/i.test(file.type)) { reject(new Error("Formato no admitido")); return; }
+      if (file.size > 8 * 1024 * 1024) { reject(new Error("La foto es muy grande")); return; }
+      var reader = new FileReader();
+      reader.onerror = function () { reject(new Error("No se pudo leer la foto")); };
+      reader.onload = function () {
+        var img = new Image();
+        img.onerror = function () { reject(new Error("No se pudo abrir la foto")); };
+        img.onload = function () {
+          var max = 1200;
+          var escala = Math.min(1, max / Math.max(img.width, img.height));
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(img.width * escala));
+          canvas.height = Math.max(1, Math.round(img.height * escala));
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", 0.78));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  function limpiarFoto() {
+    fotoSubida = "";
+    inputArchivo.value = "";
+    vistaPrevia.hidden = true;
+    vistaPrevia.removeAttribute("src");
+  }
+  function mostrarPublicado(lugar) {
+    var fallback = IMG_POR_CATEGORIA[lugar.categoria] || "assets/galeria-rio.jpg";
+    var img = document.getElementById("pub-img");
+    img.onerror = function () { img.onerror = null; img.src = fallback; };
+    img.src = lugar.imagen || fallback;
+    img.alt = "Foto de " + lugar.nombre;
+    document.getElementById("pub-cat").textContent = (CATS[lugar.categoria] && CATS[lugar.categoria].label.es) || lugar.categoria;
+    document.getElementById("pub-nombre").textContent = lugar.nombre;
+    document.getElementById("pub-dir").textContent = "📍 " + lugar.direccion;
+    document.getElementById("pub-desc").textContent = lugar.descripcion;
+    document.getElementById("pub-resp").textContent = lugar.responsable ? "Publicado por " + lugar.responsable : "";
+    document.getElementById("pub-link").href = "categoria.html#cat=" + encodeURIComponent(lugar.categoria);
+    publicado.hidden = false;
+    publicado.scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+
+  inputArchivo.addEventListener("change", function () {
+    var file = inputArchivo.files && inputArchivo.files[0];
+    if (!file) return;
+    procesandoFoto = true;
+    botonEnviar.disabled = true;
+    comprimirFoto(file).then(function (dataUrl) {
+      fotoSubida = dataUrl;
+      inputImagen.value = "";
+      vistaPrevia.src = dataUrl;
+      vistaPrevia.hidden = false;
+      toast("Foto lista para publicar ✓");
+    }).catch(function (err) {
+      fotoSubida = "";
+      inputArchivo.value = "";
+      vistaPrevia.hidden = true;
+      toast(err.message === "La foto es muy grande" ? "Elige una foto de menos de 8 MB." : "No se pudo preparar esa foto. Prueba con otra.");
+    }).then(function () {
+      procesandoFoto = false;
+      botonEnviar.disabled = false;
+    });
+  });
+
+  inputImagen.addEventListener("input", function () {
+    if (inputImagen.value.trim()) limpiarFoto();
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (procesandoFoto) { toast("Espera un momento mientras se prepara la foto."); return; }
+    var fd = new FormData(form);
+    var responsable = String(fd.get("responsable") || "").trim();
+    var email = String(fd.get("email") || "").trim();
+    var nombre = String(fd.get("nombre") || "").trim();
+    var categoria = String(fd.get("categoria") || "");
+    var direccion = String(fd.get("direccion") || "").trim();
+    var descripcion = String(fd.get("descripcion") || "").trim();
+    if (!responsable || !email || !nombre || !categoria || !direccion || !descripcion) { toast("Completa los campos obligatorios (*)."); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast("Escribe un email válido."); return; }
+    if (!CATS[categoria]) { toast("Elige una categoría válida."); return; }
+    var imagen = fotoSubida || urlSegura(inputImagen.value.trim());
+    var lugar = {
+      id:"u" + Date.now(), responsable:responsable, email:email, nombre:nombre, categoria:categoria,
+      direccion:direccion, descripcion:descripcion, contacto:String(fd.get("contacto") || "").trim(), imagen:imagen
+    };
+    var resultado = guardar(lugar);
+    form.reset();
+    limpiarFoto();
+    mostrarPublicado(resultado.lugar);
+    if (!resultado.guardado) toast("No se pudo guardar en este navegador. Revisa el almacenamiento disponible.");
+    else if (!resultado.ok) toast("Publicado sin foto: era demasiado grande. Puedes volver a intentarlo con una foto más pequeña.");
+    else toast("¡Listo! Tu negocio ya está publicado 🎉");
+  });
+
+  document.getElementById("pub-otro").addEventListener("click", function () {
+    publicado.hidden = true;
+    form.reset();
+    limpiarFoto();
+    window.scrollTo({ top:0, behavior:"smooth" });
+    document.getElementById("p-responsable").focus();
+  });
+})();
+</script>
+<script src="mapa.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>
