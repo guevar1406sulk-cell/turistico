@@ -1,0 +1,17 @@
+/* Ventana de Google Maps dentro de la página — Iquitos Turístico */
+.mapa-modal[hidden]{display:none!important;}
+.mapa-modal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:18px;background:rgba(9,32,21,.68);backdrop-filter:blur(3px);}
+.mapa-dialog{width:min(1000px,94vw);height:min(68vh,640px);max-height:92vh;background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 70px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.7);animation:mapa-entrar .18s ease-out;}
+@keyframes mapa-entrar{from{opacity:0;transform:translateY(12px) scale(.98);}to{opacity:1;transform:none;}}
+.mapa-head{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(90deg,var(--verde,#0B6B3A),var(--verde-medio,#159457));color:#fff;}
+.mapa-volver{flex:none;border:1px solid rgba(255,255,255,.65);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:7px 12px;font-size:.78rem;font-weight:800;cursor:pointer;white-space:nowrap;}
+.mapa-volver:hover{background:rgba(255,255,255,.28);}
+.mapa-titulo{margin:0;flex:1;min-width:0;font-size:1rem;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.mapa-cerrar{flex:none;width:38px;height:38px;border:0;border-radius:50%;background:var(--amarillo,#F4C430);color:#3B2F00;font-size:1.3rem;font-weight:900;line-height:1;cursor:pointer;transition:transform .15s ease;}
+.mapa-cerrar:hover{transform:rotate(90deg);}
+.mapa-frame{flex:1;width:100%;border:0;background:#EEF4EF;}
+.mapa-pie{padding:8px 14px;font-size:.76rem;color:var(--muted,#5B7567);text-align:center;background:#fff;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;}
+.mapa-retry{border:1px solid var(--verde,#0B6B3A);background:var(--verde-claro,#E8F6ED);color:var(--verde,#0B6B3A);border-radius:999px;padding:5px 12px;font-size:.74rem;font-weight:800;cursor:pointer;}
+.mapa-retry[hidden]{display:none;}
+.mapa-ayuda{flex-basis:100%;font-size:.7rem;line-height:1.35;color:var(--muted,#5B7567);text-align:center;}
+@media(max-width:560px){.mapa-modal{padding:10px;}.mapa-dialog{width:100%;height:74vh;border-radius:14px;}.mapa-head{padding:9px 10px;gap:7px;}.mapa-volver{font-size:.7rem;padding:6px 9px;}.mapa-titulo{font-size:.85rem;}.mapa-cerrar{width:32px;height:32px;}}
