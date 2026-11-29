@@ -1,0 +1,9 @@
+{
+  "name": "iquitos-turistico",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Guía turística de Iquitos con asistente IA (Gemini)",
+  "engines": {
+    "node": ">=18"
+  }
+}
