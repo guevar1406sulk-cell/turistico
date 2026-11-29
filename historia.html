@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iquitos, Perú - Historia, Cultura y Recomendaciones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rojo: #C0392B;
+      --rojo-oscuro: #922B21;
+      --verde: #1E8449;
+      --verde-oscuro: #145A32;
+      --amarillo: #F4C430;
+      --amarillo-suave: #FFF4CC;
+      --blanco: #FFFCF7;
+      --crema: #F7F1E3;
+      --texto: #2C2416;
+      --texto-suave: #5C5347;
+      --sombra: 0 10px 30px rgba(44, 36, 22, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--texto);
+      background: var(--blanco);
+      line-height: 1.6;
+    }
+    body.modal-open { overflow: hidden; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    .container { width: min(1180px, 92%); margin: 0 auto; }
+
+    .top-bar {
+      height: 10px;
+      background: linear-gradient(90deg, var(--rojo) 0%, var(--rojo) 25%, var(--amarillo) 25%, var(--amarillo) 50%, var(--verde) 50%, var(--verde) 75%, var(--blanco) 75%, var(--blanco) 100%);
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 252, 247, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--amarillo);
+      box-shadow: 0 2px 12px rgba(44, 36, 22, 0.06);
+    }
+    .nav-inner {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 0;
+    }
+    .brand {
+      font-family: 'Merriweather', serif;
+      font-weight: 900;
+      font-size: 1.45rem;
+      color: var(--verde-oscuro);
+      white-space: nowrap;
+    }
+    .brand span { color: var(--rojo); }
+    .flecha {
+      width: 42px; height: 42px; flex: none; border-radius: 50%;
+      background: var(--verde); color: #fff; display: grid; place-items: center;
+      font-size: 1.35rem; font-weight: 800; box-shadow: 0 6px 14px rgba(20, 90, 50, .25);
+      transition: transform .15s ease;
+    }
+    .flecha:hover { transform: translateX(-3px); background: var(--verde-oscuro); }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      font-weight: 700;
+      color: var(--texto-suave);
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .nav-links a:hover { color: var(--rojo); }
+
+    .hero {
+      position: relative;
+      min-height: 78vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      color: #fff;
+      background: #1a2b1f;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.52) saturate(1.05);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(44, 24, 16, 0.72) 0%, rgba(44, 24, 16, 0.35) 55%, rgba(20, 90, 50, 0.28) 100%), linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.25));
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: min(1180px, 92%);
+      margin: 0 auto;
+      padding: 70px 0;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(244, 196, 48, 0.95);
+      color: #3b2f00;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(2.4rem, 6vw, 4.8rem);
+      line-height: 1.1;
+      margin-bottom: 18px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+    .hero h1 .accent { color: var(--amarillo); }
+    .hero p {
+      max-width: 680px;
+      font-size: 1.18rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 30px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--rojo);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(192, 57, 43, 0.35);
+    }
+    .btn-primary:hover { background: var(--rojo-oscuro); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.7);
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .motif {
+      height: 18px;
+      background: repeating-linear-gradient(45deg, var(--verde) 0 12px, var(--amarillo) 12px 24px, var(--rojo) 24px 36px, var(--blanco) 36px 48px);
+      opacity: 0.9;
+    }
+
+    section { padding: 72px 0; }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--verde-oscuro);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+    }
+    .section-label::before {
+      content: "";
+      width: 34px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--rojo), var(--amarillo));
+      border-radius: 2px;
+    }
+    .section-title {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(1.9rem, 3.8vw, 3rem);
+      line-height: 1.2;
+      color: #243b2d;
+      margin-bottom: 18px;
+    }
+    .section-title .red { color: var(--rojo); }
+    .section-intro {
+      max-width: 760px;
+      font-size: 1.08rem;
+      color: var(--texto-suave);
+      margin-bottom: 40px;
+    }
+
+    .historia { background: linear-gradient(180deg, var(--blanco) 0%, var(--crema) 100%); }
+    .historia-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 42px;
+      align-items: start;
+    }
+    .historia-texto p {
+      margin-bottom: 16px;
+      color: var(--texto-suave);
+      font-size: 1.03rem;
+    }
+    .historia-texto p strong { color: var(--verde-oscuro); }
+    .timeline { display: grid; gap: 18px; }
+    .timeline-item {
+      background: #fff;
+      border-left: 6px solid var(--verde);
+      padding: 20px 22px;
+      border-radius: 0 12px 12px 0;
+      box-shadow: var(--sombra);
+    }
+    .timeline-item:nth-child(2) { border-left-color: var(--amarillo); }
+    .timeline-item:nth-child(3) { border-left-color: var(--rojo); }
+    .timeline-item:nth-child(4) { border-left-color: var(--verde-oscuro); }
+    .timeline-year {
+      display: inline-block;
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: #fff;
+      background: var(--verde);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .timeline-item:nth-child(2) .timeline-year { background: #b8860b; }
+    .timeline-item:nth-child(3) .timeline-year { background: var(--rojo); }
+    .timeline-item:nth-child(4) .timeline-year { background: var(--verde-oscuro); }
+    .timeline-item h3 {
+      font-family: 'Merriweather', serif;
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+      color: #2a352c;
+    }
+    .timeline-item p { color: var(--texto-suave); font-size: 0.98rem; margin: 0; }
+
+    .galeria { background: #fff; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-rows: 260px 260px;
+      gap: 18px;
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      box-shadow: var(--sombra);
+      background: #ddd;
+    }
+    .gallery-item:first-child { grid-row: span 2; }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.03); }
+    .gallery-caption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 38px 18px 16px;
+      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.72));
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .gallery-caption span {
+      display: inline-block;
+      background: rgba(244, 196, 48, 0.95);
+      color: #332800;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* INFO SECTIONS */
+    .info-section { background: var(--blanco); }
+    .info-section.alt { background: linear-gradient(180deg, #fffdf8 0%, var(--crema) 100%); }
+    .info-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .info-layout.reverse .info-media { order: 2; }
+    .info-layout.reverse .info-content { order: 1; }
+    .info-content p {
+      color: var(--texto-suave);
+      font-size: 1.03rem;
+      margin-bottom: 16px;
+    }
+    .info-content p strong { color: var(--verde-oscuro); }
+
+    .clickable-image {
+      position: relative;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: none;
+      cursor: pointer;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      display: block;
+    }
+    .clickable-image img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      transition: transform 0.45s ease, filter 0.3s ease;
+    }
+    .clickable-image:hover img,
+    .clickable-image:focus-visible img {
+      transform: scale(1.03);
+      filter: brightness(0.82);
+    }
+    .clickable-image:focus-visible {
+      outline: 4px solid var(--amarillo);
+      outline-offset: 4px;
+    }
+    .click-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 24px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.02) 30%, rgba(0,0,0,0.62) 100%);
+      color: #fff;
+      text-align: center;
+    }
+    .click-pill {
+      background: rgba(244, 196, 48, 0.96);
+      color: #3b2f00;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 10px 16px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+      margin-bottom: 10px;
+      transition: transform 0.2s;
+    }
+    .clickable-image:hover .click-pill,
+    .clickable-image:focus-visible .click-pill { transform: translateY(-2px); }
+    .click-caption {
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    /* RECOMENDACIONES */
+    .recomendaciones {
+      background: linear-gradient(180deg, #f9f5eb 0%, #fffdf8 100%);
+      position: relative;
+    }
+    .recomendaciones::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, var(--verde), var(--amarillo), var(--rojo));
+    }
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+    .rec-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      border: 1px solid rgba(44, 36, 22, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .rec-card img { width: 100%; height: 240px; object-fit: cover; }
+    .rec-body { padding: 24px; flex: 1; }
+    .rec-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .tag-verde { background: #e8f5ec; color: var(--verde-oscuro); }
+    .tag-rojo { background: #fdecea; color: var(--rojo-oscuro); }
+    .tag-amarillo { background: #fff6d6; color: #7a5a00; }
+    .rec-body h3 {
+      font-family: 'Merriweather', serif;
+      font-size: 1.35rem;
+      color: #243b2d;
+      margin-bottom: 10px;
+    }
+    .rec-body p { color: var(--texto-suave); font-size: 1rem; margin-bottom: 14px; }
+    .rec-tip {
+      background: var(--amarillo-suave);
+      border-left: 4px solid var(--amarillo);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.95rem;
+      color: #5a4800;
+    }
+    .rec-tip strong { color: #7a5a00; }
+
+    /* MODAL */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal.open { display: flex; }
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(34, 28, 18, 0.68);
+      backdrop-filter: blur(3px);
+    }
+    .modal-dialog {
+      position: relative;
+      width: min(920px, 100%);
+      max-height: calc(100vh - 48px);
+      overflow: auto;
+      background: var(--blanco);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+      border-top: 8px solid var(--verde);
+    }
+    .modal-dialog.gastro { border-top-color: var(--rojo); }
+    .modal-dialog.religion { border-top-color: var(--amarillo); }
+    .modal-dialog.naturaleza { border-top-color: var(--verde); }
+    .modal-close {
+      position: sticky;
+      top: 12px;
+      float: right;
+      margin: 12px 12px 0 0;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--texto);
+      font-size: 1.8rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      z-index: 2;
+    }
+    .modal-close:hover { background: var(--amarillo-suave); color: var(--rojo); }
+    .modal-header-img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+    .modal-body { padding: 30px 34px 38px; }
+    .modal-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .kicker-rojo { background: #fdecea; color: var(--rojo-oscuro); }
+    .kicker-amarillo { background: #fff6d6; color: #7a5a00; }
+    .kicker-verde { background: #e8f5ec; color: var(--verde-oscuro); }
+    .modal-body h2 {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      color: #243b2d;
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+    .modal-body h3 {
+      font-family: 'Merriweather', serif;
+      font-size: 1.25rem;
+      color: var(--verde-oscuro);
+      margin: 28px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid rgba(244, 196, 48, 0.5);
+    }
+    .modal-body p {
+      color: var(--texto-suave);
+      font-size: 1.02rem;
+      line-height: 1.85;
+      margin-bottom: 16px;
+    }
+    .modal-body p strong { color: #2d4a35; }
+    .modal-body .note {
+      background: var(--amarillo-suave);
+      border-left: 5px solid var(--amarillo);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      color: #5a4800;
+      font-size: 0.98rem;
+    }
+
+    .banner { padding: 0 0 72px; background: #fffdf8; }
+    .banner-box {
+      background: linear-gradient(135deg, var(--verde-oscuro) 0%, var(--verde) 55%, #2e9b5a 100%);
+      color: #fff;
+      padding: 42px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 16px 40px rgba(20, 90, 50, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .banner-box::after {
+      content: "";
+      position: absolute;
+      right: -40px; bottom: -40px;
+      width: 180px; height: 180px;
+      border: 24px solid rgba(244, 196, 48, 0.25);
+      border-radius: 50%;
+    }
+    .banner-box h2 {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      margin-bottom: 8px;
+      position: relative;
+    }
+    .banner-box p {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.93);
+      max-width: 680px;
+      position: relative;
+    }
+    .banner-box .btn-primary {
+      background: var(--amarillo);
+      color: #3b2f00;
+      box-shadow: 0 8px 24px rgba(244, 196, 48, 0.35);
+      flex-shrink: 0;
+      position: relative;
+    }
+    .banner-box .btn-primary:hover { background: #ffd95a; }
+
+    footer { background: #2b2416; color: rgba(255, 255, 255, 0.88); padding: 34px 0; }
+    .footer-inner {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-brand {
+      font-family: 'Merriweather', serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--amarillo);
+    }
+    .footer-brand span { color: #fff; }
+    .footer-note { font-size: 0.95rem; color: rgba(255, 255, 255, 0.72); }
+
+    @media (max-width: 980px) {
+      .historia-grid, .rec-grid, .info-layout { grid-template-columns: 1fr; }
+      .info-layout.reverse .info-media, .info-layout.reverse .info-content { order: initial; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 240px 220px 220px; }
+      .gallery-item:first-child { grid-column: span 2; grid-row: span 1; }
+      .clickable-image img { height: 320px; }
+    }
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .hero { min-height: 68vh; }
+      .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .gallery-item, .gallery-item:first-child { grid-column: auto; grid-row: auto; height: 240px; }
+      .rec-card img { height: 210px; }
+      .clickable-image img { height: 260px; }
+      .banner-box { flex-direction: column; align-items: flex-start; padding: 30px 24px; }
+      .hero-actions .btn, .banner-box .btn { width: 100%; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .modal { padding: 12px; }
+      .modal-header-img { height: 220px; }
+      .modal-body { padding: 24px 20px 30px; }
+    }
+  </style>
+  <link rel="stylesheet" href="chat.css">
+<link rel="stylesheet" href="mapa.css">
+<link rel="stylesheet" href="tema.css">
+</head>
+<body>
+  <div class="top-bar"></div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="flecha" aria-label="Volver a la página principal" title="Volver al inicio">←</a>
+      <a href="#inicio" class="brand">Iquitos<span>, Perú</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">← Guía y negocios</a></li>
+        <li><a href="#historia">Historia</a></li>
+        <li><a href="#galeria">Imágenes</a></li>
+        <li><a href="#gastronomia">Gastronomía</a></li>
+        <li><a href="#religion">Religión</a></li>
+        <li><a href="#naturaleza">Naturaleza</a></li>
+        <li><a href="#recomendaciones">Recomendaciones</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="inicio">
+    <img class="hero-bg" src="assets/fondo-historia.jpg" alt="Vista panorámica de Iquitos">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="badge">Historia y bienvenida</div>
+      <h1>Bienvenidos a Iquitos, <span class="accent">la perla del Amazonas</span></h1>
+      <p>Aquí encontrarás historia, cultura y vida amazónica.</p>
+      <div class="hero-actions">
+        <a href="#historia" class="btn btn-primary">Conocer su historia</a>
+        <a href="#recomendaciones" class="btn btn-secondary">Ver recomendaciones</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="motif" aria-hidden="true"></div>
+
+  <!-- HISTORIA -->
+  <section class="historia" id="historia">
+    <div class="container">
+      <div class="historia-grid">
+        <div class="historia-texto">
+          <p class="section-label">Historia de la ciudad</p>
+          <h2 class="section-title">Un legado vivo en el <span class="red">corazón</span> de la selva</h2>
+          <p><strong>Iquitos</strong> tiene sus raíces en los pueblos indígenas amazónicos, como los iquitos, yagua y bora, que habitaron la región mucho antes de la llegada de los colonizadores. La ciudad se consolidó a partir de una misión jesuita en el siglo XVIII, y con el tiempo se convirtió en un punto clave de la Amazonía peruana.</p>
+          <p>A finales del siglo XIX y comienzos del XX, Iquitos vivió la <strong>fiebre del caucho</strong>, una etapa que trajo crecimiento económico, comercio internacional y una fuerte influencia europea. De ese periodo quedan construcciones emblemáticas como la <strong>Casa de Fierro</strong> y edificios con azulejos importados que aún embellecen el centro de la ciudad.</p>
+          <p>Hoy, Iquitos es la capital del departamento de Loreto y una de las puertas de entrada más importantes a la Amazonía. Su identidad combina naturaleza exuberante, tradición ribereña, gastronomía regional y una cultura vibrante que se siente en cada calle, mercado y malecón.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-year">Orígenes</div>
+            <h3>Raíces amazónicas</h3>
+            <p>Pueblos originarios habitaron la zona, desarrollando una profunda relación con los ríos y la selva.</p>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-year">Siglo XVIII</div>
+            <h3>Misión y formación</h3>
+            <p>La presencia jesuita impulsó el asentamiento que daría origen a la actual ciudad de Iquitos.</p>
+          </article>
+          <article class="timeline-item" id="1908">
+            <div class="timeline-year">Fiebre del caucho</div>
+            <h3>Esplendor y transformación</h3>
+            <p>Hacia 1908, el auge del caucho ya había traído riqueza e influencia europea. De esa época quedan la Casa de Fierro y edificios con azulejos importados que aún embellecen el centro.</p>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-year">Actualidad</div>
+            <h3>Capital amazónica</h3>
+            <p>Iquitos es un destino lleno de vida, biodiversidad, cultura regional y hospitalidad loretana.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section class="galeria" id="galeria">
+    <div class="container">
+      <p class="section-label">Así se ve Iquitos</p>
+      <h2 class="section-title">Paisajes que cuentan <span class="red">historias</span></h2>
+      <p class="section-intro">Entre el río, la arquitectura histórica y la energía de su gente, Iquitos ofrece escenas inolvidables. Estas imágenes muestran parte de su encanto natural y urbano.</p>
+      <div class="gallery-grid">
+        <figure class="gallery-item">
+          <img src="assets/selva-amazonica-aerea.jpg" alt="Vista aérea de la selva amazónica en Iquitos">
+          <figcaption class="gallery-caption"><span>Ciudad</span><div>La vida cotidiana de Iquitos junto al Amazonas</div></figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="assets/fondo-historia.jpg" alt="Panorámica de Iquitos">
+          <figcaption class="gallery-caption"><span>Paisaje</span><div>Colores y horizontes amazónicos</div></figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="assets/bienvenida.jpg" alt="Mercado y cultura de Iquitos">
+          <figcaption class="gallery-caption"><span>Cultura</span><div>Rincones con identidad regional</div></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- GASTRONOMÍA -->
+  <section class="info-section alt" id="gastronomia">
+    <div class="container">
+      <div class="info-layout">
+        <div class="info-media">
+          <button class="clickable-image" type="button" onclick="openModal('modal-gastro')" aria-haspopup="dialog" aria-controls="modal-gastro">
+            <img src="assets/juane-tradicional.jpg" alt="Juane, plato tradicional de la selva peruana - haz clic para leer más">
+            <div class="click-overlay">
+              <span class="click-pill">Haz clic para leer más</span>
+              <span class="click-caption">Descubre la cultura gastronómica de Iquitos</span>
+            </div>
+          </button>
+        </div>
+        <div class="info-content">
+          <p class="section-label">Sabor amazónico</p>
+          <h2 class="section-title">Cultura <span class="red">gastronómica</span> de Iquitos</h2>
+          <p>La gastronomía iquiteña es una mezcla vibrante de raíces amazónicas, tradición local e influencias externas. Platos como el <strong>juane</strong>, el <strong>tacacho con cecina</strong> y la <strong>patarashca</strong> reflejan la identidad de la selva en cada sabor.</p>
+          <p>Desde la comida callejera hasta la cocina innovadora, Iquitos ofrece una experiencia culinaria única. Presiona la imagen para conocer la historia, los ingredientes, los platos tradicionales y la evolución gastronómica de la ciudad.</p>
+          <button class="btn btn-primary" type="button" onclick="openModal('modal-gastro')">Ver información completa</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELIGIÓN -->
+  <section class="info-section" id="religion">
+    <div class="container">
+      <div class="info-layout reverse">
+        <div class="info-media">
+          <button class="clickable-image" type="button" onclick="openModal('modal-religion')" aria-haspopup="dialog" aria-controls="modal-religion">
+            <img src="assets/religion-ayahuasca.webp" alt="Señor con ayahuasca, tradición espiritual de Iquitos - haz clic para leer más">
+            <div class="click-overlay">
+              <span class="click-pill">Haz clic para leer más</span>
+              <span class="click-caption">Conoce la diversidad religiosa de Iquitos</span>
+            </div>
+          </button>
+        </div>
+        <div class="info-content">
+          <p class="section-label">Fe y tradición</p>
+          <h2 class="section-title">Religión y <span class="red">espiritualidad</span></h2>
+          <p>La vida espiritual de Iquitos es diversa y profunda. El <strong>catolicismo</strong> ha influido fuertemente en sus festividades y tradiciones, pero la ciudad también alberga comunidades judías, cristiano-protestantes, musulmanas y expresiones vinculadas al chamanismo amazónico.</p>
+          <p>Esta convivencia de creencias forma parte de la identidad cultural de la ciudad. Presiona la imagen para leer el apartado completo sobre la religión en Iquitos.</p>
+          <button class="btn btn-primary" type="button" onclick="openModal('modal-religion')">Ver información completa</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NATURALEZA -->
+  <section class="info-section alt" id="naturaleza">
+    <div class="container">
+      <div class="info-layout">
+        <div class="info-media">
+          <button class="clickable-image" type="button" onclick="openModal('modal-naturaleza')" aria-haspopup="dialog" aria-controls="modal-naturaleza">
+            <img src="assets/naturaleza-animalitos.jpg" alt="Animales de la Amazonía peruana - haz clic para leer más">
+            <div class="click-overlay">
+              <span class="click-pill">Haz clic para leer más</span>
+              <span class="click-caption">Explora la biodiversidad y reservas naturales</span>
+            </div>
+          </button>
+        </div>
+        <div class="info-content">
+          <p class="section-label">Amazonía viva</p>
+          <h2 class="section-title">Naturaleza y <span class="red">biodiversidad</span></h2>
+          <p>Iquitos está rodeado por una de las regiones con mayor biodiversidad del planeta. Su ecosistema incluye especies únicas, selvas inundables, ríos vitales y reservas naturales que protegen la riqueza amazónica.</p>
+          <p>Desde la historia natural prehistórica hasta la Reserva Nacional Allpahuayo Mishana y Quistococha, la naturaleza es parte esencial de la ciudad. Presiona la imagen para leer toda la información.</p>
+          <button class="btn btn-primary" type="button" onclick="openModal('modal-naturaleza')">Ver información completa</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECOMENDACIONES -->
+  <section class="recomendaciones" id="recomendaciones">
+    <div class="container">
+      <p class="section-label">Recomendaciones</p>
+      <h2 class="section-title">Qué visitar en <span class="red">Iquitos</span></h2>
+      <p class="section-intro">Si planeas conocer la ciudad, estos lugares te ayudarán a vivir una experiencia auténtica. Cada recomendación combina paisaje, historia y sabor amazónico.</p>
+      <div class="rec-grid">
+        <article class="rec-card" id="malecon">
+          <img src="assets/malecon-tarapaca-ciudad.jpg" alt="Malecón Tarapacá y vista urbana de Iquitos" loading="lazy">
+          <div class="rec-body">
+            <span class="rec-tag tag-verde">Paseo imperdible</span>
+            <h3>Malecón Tarapacá</h3>
+            <p>Uno de los lugares más representativos de la ciudad. Desde aquí puedes apreciar el río Itaya, sentir la brisa amazónica y observar la arquitectura histórica que recuerda la época del caucho.</p>
+            <div class="rec-tip"><strong>Tip:</strong> Visítalo al atardecer para disfrutar de una vista espectacular y un ambiente lleno de vida.</div>
+          </div>
+        </article>
+        <article class="rec-card">
+          <img src="assets/mercado-belen-nuevo.jpg" alt="Mercado de Belén en Iquitos" loading="lazy">
+          <div class="rec-body">
+            <span class="rec-tag tag-rojo">Cultura local</span>
+            <h3>Mercado de Belén</h3>
+            <p>Un espacio vibrante donde conocerás la esencia cotidiana de Iquitos. Aquí encontrarás productos amazónicos, frutas exóticas, artesanías y la energía de la cultura ribereña.</p>
+            <div class="rec-tip"><strong>Tip:</strong> Ve con tiempo, mantén tus pertenencias seguras y prueba los sabores locales con precaución.</div>
+          </div>
+        </article>
+        <article class="rec-card" id="rio-amazonas">
+          <img src="assets/fondo-historia.jpg" alt="Paisaje amazónico de Iquitos" loading="lazy">
+          <div class="rec-body">
+            <span class="rec-tag tag-amarillo">Naturaleza</span>
+            <h3>Paseo por el río Amazonas</h3>
+            <p>Navegar por los ríos cercanos es una experiencia esencial. Podrás observar paisajes selváticos, comunidades ribereñas y la inmensidad de la Amazonía peruana.</p>
+            <div class="rec-tip"><strong>Tip:</strong> Elige paseos responsables con guías locales para cuidar el entorno y aprender más sobre la región.</div>
+          </div>
+        </article>
+        <article class="rec-card">
+          <img src="assets/pescado-rio-parrilla.jpg" alt="Pescado de río a la parrilla, típico de la selva peruana" loading="lazy">
+          <div class="rec-body">
+            <span class="rec-tag tag-verde">Gastronomía y tradición</span>
+            <h3>Sabores de la selva</h3>
+            <p>No te vayas sin probar el juane, el tacacho con cecina, el paiche o refrescos hechos con frutas amazónicas. La cocina loretana es parte fundamental de la identidad de Iquitos.</p>
+            <div class="rec-tip"><strong>Tip:</strong> Busca restaurantes locales recomendados para disfrutar la gastronomía regional con la mejor experiencia.</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANNER FINAL -->
+  <section class="banner">
+    <div class="container">
+      <div class="banner-box">
+        <div>
+          <h2>Iquitos te espera con los brazos abiertos</h2>
+          <p>Una ciudad donde la historia, la selva, la fe, la gastronomía y la cultura se unen para ofrecer una experiencia única en el Perú. Vive su ritmo, conoce su gente y déjate sorprender por la magia amazónica.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="motif" aria-hidden="true"></div>
+
+  <section class="container" style="margin:36px auto;background:#E8F6ED;border:1px solid #E4EEE7;border-radius:18px;padding:30px 24px;text-align:center;color:#0B6B3A;">
+    <p style="margin:0 0 14px;font-size:1.08rem;font-weight:700;">🌿 Es un gusto tenerte aquí con nosotros. Que tu visita a Iquitos sea inolvidable.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
+      <a href="index.html" style="display:inline-block;background:#F4C430;color:#3B2F00;font-weight:800;border-radius:999px;padding:11px 20px;">← Volver a la guía</a>
+      <a href="registro.html" target="_blank" rel="noopener" style="display:inline-block;background:#0B6B3A;color:#fff;font-weight:800;border-radius:999px;padding:11px 20px;">Registra tu negocio gratis</a>
+    </div>
+  </section>
+
+  <a href="index.html" aria-label="Volver a la guía" style="position:fixed;left:18px;bottom:18px;z-index:80;display:inline-flex;align-items:center;gap:6px;background:#0B6B3A;color:#fff;border-radius:999px;padding:11px 16px;font-weight:800;font-size:.86rem;box-shadow:0 10px 24px rgba(0,0,0,.22);">← Volver</a>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">Iquitos<span>, Perú</span></div>
+      <p class="footer-note">Historia, cultura, gastronomía, espiritualidad y naturaleza amazónica.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL: GASTRONOMÍA -->
+  <div class="modal" id="modal-gastro" aria-hidden="true">
+    <div class="modal-backdrop" onclick="closeModal('modal-gastro')"></div>
+    <div class="modal-dialog gastro" role="dialog" aria-modal="true" aria-labelledby="modal-gastro-title">
+      <button class="modal-close" type="button" onclick="closeModal('modal-gastro')" aria-label="Cerrar">&times;</button>
+      <img class="modal-header-img" src="https://upload.wikimedia.org/wikipedia/commons/5/59/An_indigenous_women_at_Iquitos_carrying_plantains_above_her_head.jpg" alt="Gastronomía de Iquitos">
+      <div class="modal-body">
+        <span class="modal-kicker kicker-rojo">Gastronomía</span>
+        <h2 id="modal-gastro-title">Cultura gastronómica de Iquitos</h2>
+        <p>La cultura gastronómica de Iquitos conforma una colorida variedad de comidas influida por sus propias raíces amazónicas así como por la inmigración extranjera. El enraizado y vasto sabor amazónico, imbuido con un aderezo característico llamado <strong>misto</strong>, incluye juane, tacacho con cecina, ensalada de chonta, sarapatera, timbuche, patarashca, puchucuy, picadillo de paiche, pescados ahumados, carne de animales de monte, mientras alberga también una creativa y afrodisíaca lista de tragos exóticos tales como Rompe-calzones, Siete raíces, y su original Siete veces sin sacar.</p>
+        <p>El bar Musmuki es el más conocido por entregar nombres propios a sus tragos. Tiene una ubicua presencia de comida callejera que incluye casquitos, las peculiares palomitas de maíz endulzadas, fariña frita, ñuto, etc., así como la presencia de emolientes exóticos. La comida más tradicional se puede encontrar en el Mercado de Belén y Bellavista-Nanay.</p>
+        <p>La cultura culinaria de Iquitos no presenta diferencia significativa con respecto a la que se cocinaba en los tiempos de los misioneros; sin embargo, el constante intercambio cultural ha generado nuevas aportaciones. La comida loretana (o iquiteña) guarda similitudes con la de Ucayali porque antes perteneció a Loreto hasta 1980.</p>
+        <p>Existe una industria gastronómica en desarrollo, educación culinaria en universidades y un creciente interés en la comida rápida. En lo gastronómico, aunque particularmente innovadora y amazónica, aún carece de restaurantes especializados en pura comida regional. No obstante, la ciudad tiene una gama culinaria bien estructurada en contraste a las de otros departamentos como Amazonas, Madre de Dios, Cajamarca, Pasco, Junín y Huánuco.</p>
+        <p>Su cocina está bien abastecida por el factor natural in situ; por ejemplo, la pesca es alta en la selva baja por la cantidad de nutrientes en los ríos y lagunas. Los productos más usados son las carnes de monte (lagarto, majás, venado, y ambos tipos de pacaríes), caracoles, tortugas y sus huevos. Las frutas tienen un uso especial para el refresco, chupetes, helados y de consumo cocinado. El plátano es una fruta simbólica en la comida.</p>
+        <p>La influencia cosmopolita también existe en la gastronomía de Iquitos, como el restaurante chifa Long Fung, variaciones al estilo estadounidense en el Ari's Burger como el sándwich de paiche, y el haute cuisine en el Amazon Bistró. Al Frío y Al Fuego es un restaurante que presenta innovaciones gastronómicas con raíces amazónicas como el original tiradito de cocona.</p>
+        <p class="note"><strong>Dato destacado:</strong> La cocina iquiteña es promocionada en el Festival Gastronómico Iquitos para el Perú en otras ciudades peruanas.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RELIGIÓN -->
+  <div class="modal" id="modal-religion" aria-hidden="true">
+    <div class="modal-backdrop" onclick="closeModal('modal-religion')"></div>
+    <div class="modal-dialog religion" role="dialog" aria-modal="true" aria-labelledby="modal-religion-title">
+      <button class="modal-close" type="button" onclick="closeModal('modal-religion')" aria-label="Cerrar">&times;</button>
+      <img class="modal-header-img" src="assets/bienvenida.jpg" alt="Mercado de Belén e identidad cultural de Iquitos">
+      <div class="modal-body">
+        <span class="modal-kicker kicker-amarillo">Religión y espiritualidad</span>
+        <h2 id="modal-religion-title">Diversidad religiosa en Iquitos</h2>
+        <p>El catolicismo es la religión más predominante, y la primera religión que llegó a la ciudad antes de la fiebre del caucho, aunque existe un debate sobre el estatus pagano y la influencia entre su religión católica e idiosincrasia. Existen 11 parroquias (8 en la ciudad y 3 en pueblos ribereños de la área metropolitana) que están organizados por el Orden de San Agustín. El catolicismo llegado a Iquitos tuvo que «hacerse amazónica», es decir, ajustarse a la cultura de las etnias antes de la fiebre del caucho.</p>
+        <p>Hasta el presente, en la ciudad existen entidades de relación católica como el Centro de Estudios Teológicos de la Amazonía (CETA), Instituto de Promoción Social de la Amazonía (IPSA) y Centro de Capacitación Campesina de la Amazonía (CENCCA). El catolicismo ha influido fuertemente en la tradición de Iquitos, igual que en el resto de Perú, algo que se evidencia en festividades como San Juan (en referencia a San Juan Bautista y su simbólica comida tradicional llamada juane), la fiesta de la Inmaculada, Semana Santa y otros eventos tradicionales.</p>
+        <p>En Iquitos vive una pequeña comunidad peruano-judía. Muchos de los judíos de Iquitos eran descendientes de inmigrantes judíos (sobre todo, marroquíes), que llegaron durante el auge del caucho, a finales del siglo XIX y principios del siglo XX. Sin embargo, en la actualidad un gran número de ellos ha emigrado a Israel o ha perdido algunas de sus prácticas tradicionales. Por eso, se estima que la comunidad se ha reducido en gran medida y se reduce a unos 50-70 individuos, que practican el judaísmo y se reúnen en espacios modestos, como por ejemplo las casas o las tiendas de algunos de ellos.</p>
+        <p>Según The New York Times, la comunidad judía de Iquitos era ignorada por otra en Lima debido a sus «espinosos» temas sobre sus orígenes. La comunidad también tiene un cementerio judío el cual es localmente conocido como Cementerio General.</p>
+        <p>Respecto a los movimientos cristiano-protestantes, la Iglesia Adventista del Séptimo Día está presente en Iquitos, con varios templos dedicados a su práctica. También existen unos cincuenta centros de predicación evangelistas. La presencia del budismo en Iquitos es imprecisa y prácticamente indirecta. En la ciudad también existe una presencia reducida del islamismo. El Centro Islámico de Iquitos (CIDI) alberga una pequeña familia musulmana.</p>
+        <p>El chamanismo es el opuesto a la mayoría de las religiones anteriores, y está más vinculado con las tradiciones y la mitología amazónica, y tiene como símbolo intermediario a la ayahuasca. Soga del Alma es una organización que está dedicada al chamanismo. El SpiritQuest Shamanic Sanctuary es uno de los centros ceremoniales más conocidos que los turistas e interesados visitan para conocer la cultura curativa del ayahuasca.</p>
+        <p class="note"><strong>Dato del censo:</strong> Según el XI Censo Nacional de Población y VI de Vivienda, 226 534 personas se consideran católicas, mientras 54 555 son evangélicas; 12 080 pertenecen a otras religiones y 7 650 confirma no estar en ninguna religión.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: NATURALEZA -->
+  <div class="modal" id="modal-naturaleza" aria-hidden="true">
+    <div class="modal-backdrop" onclick="closeModal('modal-naturaleza')"></div>
+    <div class="modal-dialog naturaleza" role="dialog" aria-modal="true" aria-labelledby="modal-naturaleza-title">
+      <button class="modal-close" type="button" onclick="closeModal('modal-naturaleza')" aria-label="Cerrar">&times;</button>
+      <img class="modal-header-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Iquitos_amaz%C3%B3nico.jpg/960px-Iquitos_amaz%C3%B3nico.jpg" alt="Río Itaya y naturaleza de Iquitos">
+      <div class="modal-body">
+        <span class="modal-kicker kicker-verde">Naturaleza y biodiversidad</span>
+        <h2 id="modal-naturaleza-title">El ecosistema amazónico de Iquitos</h2>
+        <p>Por su ubicación en la Amazonía peruana, Iquitos tiene un paisaje natural de inmensa biodiversidad. Prehistóricamente, el ecosistema que rodeaba Iquitos estaba dominado por el Purussaurus, Pericotoxodon, Langstonia, Boreostemma, Gryposuchus, Granastrapotherium (similar al tapir) y el Megatherium (posible origen de leyendas). Además se descubrieron seis fósiles de cocodrilos miocenos que incluyen a tres especies nuevas (Kuttanacaiman iquitosensis, Gnatusuchus pebasensis y el Caiman wannlangstoni), y el caimán enano Paleosuchus.</p>
+        <p>Actualmente, su ecosistema se mantiene diverso. La flora está compuesta de 850 especies, entre ellas palmeras y 22 especies de orquídeas, quienes aportan el atractivo forestal dentro del paisaje urbano. La victoria regia también está presente. Los extensos bosques asentados dentro de la influencia metropolitana albergan una fauna con 130 especies de mamíferos; 330 de aves; 150 de reptiles y anfibios, así como 250 de peces. Dentro de la ciudad, habita la paloma bravía (Columba livia), especialmente en la plaza de 28 de Julio. También se ha registrado la presencia transitoria de tiburones toro (Carcharhinus leucas) quienes llegan desde el Océano Atlántico, viajando 3360 kilómetros hasta Iquitos.</p>
+        <p>La selva inundable de Iquitos es la ecorregión representativa que rodea la ciudad, y está caracterizada por ser un bosque de várzea. Su detalle aluvial es el motivo por el cual las temporadas de lluvia intensa llegan a inundar con facilidad estas zonas. En su ciclo natural, los árboles dejan caer sus hojas y otros residuos biológicos al suelo, y se convierten en humus. La lluvia arrastra estos nutrientes hacia los ríos, lo cual da ese color rubio, denominado tanino. Inmediatamente, este ciclo se repite.</p>
+        <p>La biodiversidad que Iquitos Metropolitano alberga y protege es de suma importancia, y eso está intrínsecamente relacionado con su planificación urbana, la cual pone una acción de límite en zonas donde no se debería construir fincas. Debido a eso, la aparición de asentamientos informales es visto como un riesgo.</p>
+
+        <h3>Reservas naturales y zoológicos</h3>
+        <p>Iquitos desde el río Itaya durante la temporada de lluvias. Las reservas naturales son importantes para la protección del ecosistema amazónico.</p>
+        <p>La <strong>Reserva Nacional Allpahuayo Mishana</strong> es un área protegida con índices altísimos de biodiversidad. La reserva está ubicada a 20 kilómetros de Iquitos, siendo alcanzada por la Ruta LO-103. El ecosistema que alberga forma parte de la cuenca baja del río Nanay, específicamente en una zona denominada «Ecorregión Napo», que contiene una excepcional biodiversidad amazónica, incluyendo sus peculiares bosques de arena blanca. La Ecorregión Napo alberga 112 especies de anfibios, 17 especies de primates, 1900 especies vegetales y quizás más de 600 especies de aves.</p>
+        <p>Algunos animales de importancia ecológica por su rareza cuidados en la reserva son el supay pichico (Callimico goeldii), tocón negro (Callicebus torquatus), huapo ecuatorial (Pithecia aequatorialis), hormiguerito de Gentry (Herpsilochmus gentryi), tiranuelo de Mishana (Zimmerius villarejoi), hormiguero de Allpahuayo (Percnostola arenarum), hormiguero de cola castaña (Myrmeciza castanea centuculorum), la Cotinga Pompadour (Xipholena punicea), saltarín de varillal (Neopelma chrysocephalum), entre otros. La perlita de Iquitos (Polioptila clementsi) es una especie endémica de la reserva y es considerada un símbolo de Iquitos.</p>
+        <p>El <strong>Complejo Turístico de Quistococha</strong> está caracterizado por su variedad. El lugar está ubicado a 6 kilómetros de Iquitos a través de la Ruta LO-103 y, con una extensión de 369 hectáreas de bosque natural, tiene un pequeño zoológico, un serpentario, un acuario, un vivero y una playa artificial llamada Tunchi Playa.</p>
+        <p>El <strong>mariposario Pilpintuwasi</strong> está ubicado en Padre Cocha, Iquitos, e incluye más de 40 especies de insectos, principalmente mariposas. Junto al mariposario, se encuentra el Orfanato de Animales del Amazonas, encargado en el rescate de animales.</p>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Iquitos-Itaya-Futbol.JPG/960px-Iquitos-Itaya-Futbol.JPG" alt="Panorama del río Itaya desde las orillas del centro de Iquitos" style="width:100%; border-radius:12px; margin-top:10px; box-shadow:0 8px 24px rgba(44,36,22,0.12);">
+        <p class="note" style="margin-top:14px;"><strong>Panorama:</strong> Río Itaya desde las orillas del centro de Iquitos, una vista representativa del paisaje amazónico que rodea la ciudad.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal(id) {
+      var modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      var closeBtn = modal.querySelector('.modal-close');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeModal(id) {
+      var modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      if (!document.querySelector('.modal.open')) {
+        document.body.classList.remove('modal-open');
+      }
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal.open').forEach(function (modal) {
+          closeModal(modal.id);
+        });
+      }
+    });
+  </script>
+  <script src="datos.js"></script>
+  <script src="mapa.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>
