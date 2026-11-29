@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Guía turística de Iquitos: hospedajes, restaurantes, centros recreativos y mercados. Publica y promociona tu negocio gratis.">
+<title>Iquitos Turístico | Descubre y promociona lo mejor de la Amazonía</title>
+<style>
+  :root{
+    --verde:#0B6B3A;
+    --verde-medio:#159457;
+    --verde-claro:#E8F6ED;
+    --rojo:#D62828;
+    --rojo-claro:#FDECEC;
+    --amarillo:#F4C430;
+    --amarillo-claro:#FFF7DC;
+    --blanco:#fff;
+    --texto:#173B2B;
+    --muted:#5B7567;
+    --borde:#E4EEE7;
+    --sombra:0 12px 30px rgba(11,107,58,.10);
+    --radio:18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:"Segoe UI",Roboto,Inter,system-ui,-apple-system,sans-serif;color:var(--texto);background:linear-gradient(rgba(247,251,248,.94),rgba(247,251,248,.94)),url("assets/fondo-historia.jpg") center top/cover fixed no-repeat,#F7FBF8;line-height:1.55;}
+  a{color:inherit;text-decoration:none;}
+  button,input,select,textarea{font:inherit;}
+  img{max-width:100%;display:block;}
+  .container{width:min(1120px,92%);margin-inline:auto;}
+  .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--borde);}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--verde);font-size:1.1rem;}
+  .logo-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--verde),var(--verde-medio));display:grid;place-items:center;color:var(--amarillo);font-size:1.2rem;box-shadow:0 6px 14px rgba(11,107,58,.25);}
+  .nav-links{display:flex;gap:22px;align-items:center;font-size:.95rem;font-weight:600;}
+  .nav-links a:hover{color:var(--verde-medio);}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--rojo);color:var(--blanco);box-shadow:0 8px 18px rgba(214,40,40,.22);}
+  .btn-primary:hover{background:#B71F1F;}
+  .btn-green{background:var(--verde);color:var(--blanco);box-shadow:0 8px 18px rgba(11,107,58,.22);}
+  .btn-ghost{background:var(--blanco);color:var(--verde);border:2px solid var(--verde);}
+  .btn-small{padding:9px 14px;font-size:.85rem;}
+  :focus-visible{outline:3px solid var(--amarillo);outline-offset:3px;}
+
+  .hero{
+    position:relative;overflow:hidden;color:var(--blanco);
+    background:
+      linear-gradient(90deg,rgba(5,52,30,.64) 0%,rgba(7,74,40,.4) 48%,rgba(7,90,49,.16) 100%),
+      linear-gradient(180deg,rgba(0,0,0,.03),rgba(0,0,0,.16)),
+      url("assets/fondo-historia.jpg") center 55%/cover no-repeat;
+    padding:68px 0 76px;
+  }
+  .hero::before{content:"";position:absolute;inset:0;background:url("assets/hero.jpg") center/cover no-repeat;opacity:.1;mix-blend-mode:screen;}
+  .hero::after{content:"";position:absolute;right:-70px;bottom:-120px;width:380px;height:380px;border-radius:50%;border:42px solid rgba(255,255,255,.06);}
+  .hero-inner{position:relative;z-index:2;max-width:900px;margin-inline:auto;text-align:center;}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(3,40,22,.55);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 14px;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;}
+  .hero h1{font-size:clamp(2.3rem,5vw,4rem);line-height:1.08;margin:18px 0 14px;text-shadow:0 4px 18px rgba(0,0,0,.55);}
+  .hero h1 span{color:var(--amarillo);}
+  .hero p.lead{font-size:1.1rem;max-width:680px;opacity:.98;margin:0 auto 26px;text-shadow:0 3px 12px rgba(0,0,0,.65);}
+  .search-box{display:flex;gap:8px;background:var(--blanco);padding:8px;border-radius:999px;box-shadow:var(--sombra);max-width:600px;margin-inline:auto;}
+  .search-box input{flex:1;border:0;outline:0;padding:10px 14px;border-radius:999px;color:var(--texto);min-width:0;}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;align-items:center;justify-content:center;}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:32px;margin-top:34px;font-size:.9rem;justify-content:center;}
+  .hero-stats b{color:var(--amarillo);font-size:1.2rem;display:block;}
+
+  section{padding:64px 0;}
+  .section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px;}
+  .section-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem);margin:0;color:var(--verde);}
+  .section-head p{margin:8px 0 0;color:var(--muted);max-width:660px;}
+  .tagline{color:var(--rojo);font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;}
+  .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .cat-card{display:block;background:var(--blanco);border:1px solid var(--borde);border-radius:var(--radio);padding:24px 20px;cursor:pointer;text-align:left;color:inherit;text-decoration:none;transition:.18s ease;overflow:hidden;box-shadow:0 3px 10px rgba(11,107,58,.05);}
+  .cat-ir{display:block;margin-top:20px;padding-top:13px;border-top:1px solid var(--borde);color:var(--verde-medio);font-size:.82rem;font-weight:800;letter-spacing:.01em;}
+  .cat-img{height:108px;margin:-24px -20px 14px;overflow:hidden;}
+  .cat-img img{width:100%;height:100%;object-fit:cover;object-position:center;}
+  .galeria-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .galeria-item{display:block;background:#fff;border:1px solid var(--borde);border-radius:16px;overflow:hidden;box-shadow:0 3px 10px rgba(11,107,58,.05);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;}
+  .galeria-item:hover{transform:translateY(-4px);box-shadow:var(--sombra);border-color:var(--verde-medio);}
+  .galeria-item img{width:100%;height:160px;object-fit:cover;object-position:center;}
+  .galeria-body{padding:16px;}
+  .galeria-tag{display:inline-block;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--rojo);margin-bottom:6px;}
+  .galeria-body h3{margin:0 0 6px;font-size:1rem;color:var(--verde);}
+  .galeria-body p{margin:0;font-size:.85rem;color:var(--muted);}
+  .galeria-leer{display:inline-block;margin-top:12px;color:var(--verde-medio);font-size:.82rem;font-weight:800;}
+  .despedida{background:var(--verde-claro);border:1px solid var(--borde);border-radius:var(--radio);padding:32px 24px;margin:8px 0 44px;text-align:center;color:var(--verde);}
+  .despedida p{margin:0 0 14px;font-size:1.15rem;font-weight:700;}
+  .despedida a{display:inline-block;background:var(--amarillo);color:#3B2F00;font-weight:800;border-radius:999px;padding:11px 20px;}
+  .despedida a:hover{background:#FFD95A;}
+  .cat-card:hover,.cat-card.active{transform:translateY(-4px);box-shadow:var(--sombra);border-color:var(--verde-medio);}
+  .cat-card .icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.7rem;margin-bottom:14px;}
+  .cat-card h3{margin:0 0 4px;font-size:1.05rem;}
+  .cat-card small{color:var(--muted);}
+  .icon.hospedaje{background:var(--verde-claro);}
+  .icon.recreativo{background:var(--amarillo-claro);}
+  .icon.restaurantes{background:var(--rojo-claro);}
+  .icon.mercados{background:#EAF2FF;}
+  .filtros{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;}
+  .chip{border:1px solid var(--borde);background:var(--blanco);color:var(--texto);border-radius:999px;padding:9px 16px;font-weight:600;font-size:.9rem;cursor:pointer;}
+  .chip:hover{border-color:var(--verde-medio);}
+  .chip.activo{background:var(--verde);color:var(--blanco);border-color:var(--verde);}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .card{background:var(--blanco);border:1px solid var(--borde);border-radius:var(--radio);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 14px rgba(11,107,58,.05);transition:transform .18s ease,box-shadow .18s ease;}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--sombra);}
+  .card-media{height:148px;position:relative;display:grid;place-items:center;overflow:hidden;}
+  .card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .media-emoji{font-size:3.4rem;filter:drop-shadow(0 6px 8px rgba(0,0,0,.12));}
+  .media-hospedaje{background:linear-gradient(135deg,#DFF3E6,#A8DCBE);}
+  .media-recreativo{background:linear-gradient(135deg,#FFF1C4,#F7D778);}
+  .media-restaurantes{background:linear-gradient(135deg,#FADCDC,#F3B0B0);}
+  .media-mercados{background:linear-gradient(135deg,#E1EEFF,#B9D6F5);}
+  .card-body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1;}
+  .badges{display:flex;gap:6px;flex-wrap:wrap;}
+  .badge{font-size:.7rem;font-weight:800;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.03em;}
+  .badge-hospedaje{background:var(--verde-claro);color:var(--verde);}
+  .badge-recreativo{background:var(--amarillo-claro);color:#7A5A00;}
+  .badge-restaurantes{background:var(--rojo-claro);color:var(--rojo);}
+  .badge-mercados{background:#E8F1FF;color:#1D5CA8;}
+  .badge-nuevo{background:var(--verde);color:#fff;}
+  .card h3{margin:0;font-size:1.15rem;}
+  .card .dir{margin:0;font-size:.86rem;color:var(--muted);}
+  .card .desc{margin:0;font-size:.92rem;flex:1;}
+  .card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+  .card-actions a,.card-actions button{font-size:.8rem;font-weight:700;padding:8px 12px;border-radius:10px;border:1px solid var(--borde);background:#fff;color:var(--verde);cursor:pointer;}
+  .card-actions a:hover,.card-actions button:hover{background:var(--verde-claro);}
+  .card-actions .btn-wa{border-color:#25D366;color:#128C7E;}
+  .card-actions .btn-del{border-color:#F3C2C2;color:var(--rojo);}
+  .vacio{grid-column:1/-1;text-align:center;padding:50px 20px;background:#fff;border:1px dashed var(--borde);border-radius:var(--radio);color:var(--muted);}
+  .publicar{background:linear-gradient(135deg,var(--verde-claro),#fff 55%,var(--amarillo-claro));}
+  .form-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:start;}
+  .form-card{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:26px;box-shadow:var(--sombra);}
+  .campo{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+  .campo label{font-size:.88rem;font-weight:700;}
+  .campo input,.campo select,.campo textarea{border:1px solid var(--borde);border-radius:12px;padding:12px 14px;background:#FCFEFD;color:var(--texto);}
+  .campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--verde-medio);outline:2px solid var(--verde-claro);}
+  .campo textarea{min-height:100px;resize:vertical;}
+  .fila{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
+  .aviso{font-size:.8rem;color:var(--muted);background:#F6F9F7;border-left:4px solid var(--verde-medio);padding:10px 12px;border-radius:8px;margin-top:16px;}
+  .pasos{display:grid;gap:14px;}
+  .paso{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--borde);border-radius:16px;padding:18px;}
+  .paso .num{width:36px;height:36px;flex:none;border-radius:50%;background:var(--rojo);color:#fff;display:grid;place-items:center;font-weight:800;}
+  .paso h3{margin:0 0 4px;font-size:1rem;}
+  .paso p{margin:0;color:var(--muted);font-size:.9rem;}
+
+  /* Esquina: botones flotantes */
+  .corner-tools{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;flex-direction:column;align-items:flex-end;gap:10px;}
+  .corner-btn{border:0;border-radius:999px;padding:12px 16px;display:flex;align-items:center;gap:8px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.22);transition:transform .15s ease;}
+  .corner-btn:hover{transform:translateY(-3px) scale(1.02);}
+  .btn-history{background:var(--amarillo);color:#5A4300;}
+
+  /* Ventana de bienvenida / historia */
+  .modal{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:18px;}
+  .modal[hidden]{display:none;}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(3,30,18,.66);backdrop-filter:blur(3px);}
+  .modal-card{position:relative;background:#fff;border-radius:22px;max-width:840px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.35);display:grid;grid-template-columns:300px 1fr;}
+  .modal-photos{display:grid;gap:6px;background:#F7FBF8;padding:6px;}
+  .modal-photos img{width:100%;height:200px;object-fit:cover;border-radius:12px;}
+  .modal-content{padding:30px 32px;}
+  .modal-content h2{color:var(--verde);font-size:1.9rem;margin:8px 0 14px;line-height:1.2;}
+  .modal-content p{color:var(--muted);margin:0 0 12px;}
+  .modal-content .btn{margin-top:10px;}
+  .modal-close{position:absolute;top:12px;right:14px;width:36px;height:36px;border:0;border-radius:50%;background:#fff;color:var(--verde);font-size:1.5rem;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.18);z-index:2;}
+  .modal-volver{display:inline-flex;align-items:center;gap:6px;color:var(--verde);font-weight:800;font-size:.85rem;background:var(--verde-claro);border-radius:999px;padding:7px 12px;}
+  .modal-volver:hover{background:#D4EFDF;}
+
+  footer{background:#073D24;color:#DDF3E6;padding:36px 0 24px;}
+  .footer-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+  footer h3{color:#fff;margin:0 0 8px;}
+  footer p,footer a{font-size:.9rem;opacity:.9;}
+  footer a:hover{color:var(--amarillo);}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.15);margin-top:26px;padding-top:16px;font-size:.82rem;opacity:.75;}
+
+  @media (max-width:900px){
+    .hero-inner,.form-wrap{grid-template-columns:1fr;}
+    .cat-grid,.grid,.galeria-grid{grid-template-columns:repeat(2,1fr);}
+    .nav-links{display:none;}
+  }
+  @media (max-width:700px){
+    .modal-card{grid-template-columns:1fr;}
+    .modal-photos img{height:170px;}
+    .modal-content{padding:22px;}
+  }
+  @media (max-width:560px){
+    .cat-grid,.grid,.galeria-grid,.fila{grid-template-columns:1fr;}
+    .hero{padding:48px 0 56px;}
+    .search-box{border-radius:16px;flex-direction:column;}
+    .search-box .btn{width:100%;}
+    .hero-stats{gap:14px;}
+    section{padding:46px 0;}
+    .corner-tools{right:12px;bottom:12px;}
+    .corner-btn{padding:11px 13px;font-size:.9rem;}
+  }
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;}}
+
+</style>
+<link rel="stylesheet" href="chat.css">
+<link rel="stylesheet" href="mapa.css">
+<link rel="stylesheet" href="tema.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="#inicio"><span class="logo-mark">🌿</span> Iquitos Turístico</a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#inicio" data-i18n="nav.inicio">Inicio</a>
+      <a href="historia.html" data-i18n="nav.historia">Historia</a>
+      <a href="#categorias" data-i18n="nav.cat">Categorías</a>
+      <a href="#galeria" data-i18n="nav.galeria">Galería</a>
+      <a href="categoria.html#cat=todos" target="_blank" rel="noopener" data-i18n="nav.lugares">Lugares</a>
+      <a href="registro.html" target="_blank" rel="noopener" data-i18n="nav.publicar">Registro de negocios</a>
+    </nav>
+    <a class="btn btn-primary btn-small" href="registro.html" target="_blank" rel="noopener" data-i18n="nav.cta">＋ Registrar gratis</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero-portada" id="inicio">
+    <div class="container hero-inner">
+      <div>
+        <h1 data-i18n-html="hero.title">Descubre <span>Iquitos</span> y haz crecer tu negocio</h1>
+        <p class="lead" data-i18n="hero.lead">Encuentra hospedajes, restaurantes, centros recreativos y mercados. Si tienes un lugar, publícalo aquí y compártelo con quienes te visitan.</p>
+        <form class="search-box" id="form-busqueda" role="search">
+          <input id="buscador" type="search" data-i18n-placeholder="hero.search" placeholder="Busca: mercado, hostal, paseo..." aria-label="Buscar lugares">
+          <button class="btn btn-primary" type="submit" data-i18n="hero.searchbtn">Buscar 🔎</button>
+        </form>
+        <div class="hero-cta">
+          <a class="btn btn-green" href="registro.html" target="_blank" rel="noopener" data-i18n="hero.cta1">Publica tu tienda o lugar</a>
+        </div>
+        <div class="hero-stats">
+          <div><b id="total-lugares">0</b> <span data-i18n="hero.stats1">lugares</span></div>
+          <div><b id="total-categorias">4</b> <span data-i18n="hero.stats2">categorías</span></div>
+          <div><b>100%</b> <span data-i18n="hero.stats3">hecho en Iquitos</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="categorias">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="tagline" data-i18n="cat.tagline">Explora por categoría</span>
+          <h2 data-i18n="cat.title">Todo lo que necesitas en un solo lugar</h2>
+          <p data-i18n="cat.desc">Elige una categoría para filtrar los lugares. ¿No encuentras el tuyo? Agrégalo con el formulario de abajo.</p>
+        </div>
+      </div>
+      <div class="cat-grid" id="cat-grid">
+        <a class="cat-card" href="categoria.html#cat=hospedaje" target="_blank" rel="noopener">
+          <div class="cat-img"><img src="assets/doubletree.avif" alt="" loading="lazy"></div>
+          <span class="icon hospedaje">🛏️</span><h3 data-i18n="cat.hospedaje.title">Hospedaje</h3><small><span id="count-hospedaje">0</span> <span data-i18n="cat.hospedaje.desc">lugares para descansar</span></small><span class="cat-ir" data-i18n="cat.ir">Ver todos →</span>
+        </a>
+        <a class="cat-card" href="categoria.html#cat=recreativo" target="_blank" rel="noopener">
+          <div class="cat-img"><img src="assets/recreo-malecon.jpg" alt="" loading="lazy"></div>
+          <span class="icon recreativo">🎡</span><h3 data-i18n="cat.recreativo.title">Centros recreativos</h3><small><span id="count-recreativo">0</span> <span data-i18n="cat.recreativo.desc">lugares para disfrutar</span></small><span class="cat-ir" data-i18n="cat.ir">Ver todos →</span>
+        </a>
+        <a class="cat-card" href="categoria.html#cat=restaurantes" target="_blank" rel="noopener">
+          <div class="cat-img"><img src="assets/comida-juane.jpg" alt="" loading="lazy"></div>
+          <span class="icon restaurantes">🍽️</span><h3 data-i18n="cat.restaurantes.title">Restaurantes</h3><small><span id="count-restaurantes">0</span> <span data-i18n="cat.restaurantes.desc">sabores de la selva</span></small><span class="cat-ir" data-i18n="cat.ir">Ver todos →</span>
+        </a>
+        <a class="cat-card" href="categoria.html#cat=mercados" target="_blank" rel="noopener">
+          <div class="cat-img"><img src="assets/mercado-wong.jpg" alt="" loading="lazy"></div>
+          <span class="icon mercados">🛒</span><h3 data-i18n="cat.mercados.title">Mercados y mini market</h3><small><span id="count-mercados">0</span> <span data-i18n="cat.mercados.desc">para comprar local</span></small><span class="cat-ir" data-i18n="cat.ir">Ver todos →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="tagline" data-i18n="galeria.tagline">Bienvenidos a Iquitos · La perla de la Amazonía</span>
+          <h2 data-i18n="galeria.title">Historias que se pueden visitar</h2>
+          <p data-i18n="galeria.desc">Cuatro miradas a la ciudad. Abre cada una y sigue leyendo en la página de historia y bienvenida.</p>
+        </div>
+      </div>
+      <div class="galeria-grid">
+        <a class="galeria-item" href="historia.html#malecon">
+          <img src="assets/recreo-malecon.jpg" alt="Vista del Malecón Tarapacá y el río Itaya" data-i18n-alt="galeria.alt1" loading="lazy">
+          <div class="galeria-body">
+            <span class="galeria-tag" data-i18n="galeria.tag1">Paseo imperdible</span>
+            <h3 data-i18n="galeria.cap1">Malecón Tarapacá</h3>
+            <p data-i18n="galeria.desc1">Arquitectura del caucho, brisa del Itaya y la mejor vista al atardecer.</p>
+            <span class="galeria-leer" data-i18n="galeria.leer">Leer más →</span>
+          </div>
+        </a>
+        <a class="galeria-item" href="historia.html#naturaleza">
+          <img src="assets/recreo-selva-lagunas.jpg" alt="Paisaje amazónico alrededor de Iquitos" data-i18n-alt="galeria.alt2" loading="lazy">
+          <div class="galeria-body">
+            <span class="galeria-tag" data-i18n="galeria.tag2">Naturaleza</span>
+            <h3 data-i18n="galeria.cap2">La selva que rodea Iquitos</h3>
+            <p data-i18n="galeria.desc2">Reservas, Quistococha y el mariposario Pilpintuwasi te esperan cerca de la ciudad.</p>
+            <span class="galeria-leer" data-i18n="galeria.leer">Leer más →</span>
+          </div>
+        </a>
+        <a class="galeria-item" href="historia.html#rio-amazonas">
+          <img src="assets/galeria-rio.jpg" alt="Río Amazonas visto desde Iquitos" data-i18n-alt="galeria.alt3" loading="lazy">
+          <div class="galeria-body">
+            <span class="galeria-tag" data-i18n="galeria.tag3">La perla del Amazonas</span>
+            <h3 data-i18n="galeria.cap3">El río Amazonas</h3>
+            <p data-i18n="galeria.desc3">Navegar entre paisajes selváticos y comunidades ribereñas es una experiencia esencial.</p>
+            <span class="galeria-leer" data-i18n="galeria.leer">Leer más →</span>
+          </div>
+        </a>
+        <a class="galeria-item" href="historia.html#1908">
+          <img src="assets/galeria-iquitos-1908.jpg" alt="Calle principal de Iquitos en 1908" data-i18n-alt="galeria.alt4" loading="lazy">
+          <div class="galeria-body">
+            <span class="galeria-tag" data-i18n="galeria.tag4">Época del caucho</span>
+            <h3 data-i18n="galeria.cap4">Iquitos en 1908</h3>
+            <p data-i18n="galeria.desc4">El auge del caucho dejó la Casa de Fierro y edificios con azulejos importados.</p>
+            <span class="galeria-leer" data-i18n="galeria.leer">Leer más →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container despedida" id="despedida">
+    <p>🌿 Es un gusto tenerte aquí con nosotros. Que tu visita a Iquitos sea inolvidable.</p>
+    <a href="registro.html" target="_blank" rel="noopener">Registra tu negocio gratis</a>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <h3>🌿 Iquitos Turístico</h3>
+      <p data-i18n="footer.desc">Guía participativa para descubrir, apoyar y promocionar los negocios de Iquitos.</p>
+    </div>
+    <div>
+      <h3 data-i18n="footer.links">Enlaces útiles</h3>
+      <p><a href="#categorias" data-i18n="nav.cat">Categorías</a> · <a href="categoria.html#cat=todos" target="_blank" rel="noopener" data-i18n="nav.lugares">Todos los lugares</a> · <a href="registro.html" target="_blank" rel="noopener" data-i18n="nav.publicar">Registro de negocios</a></p>
+      <p><a href="https://www.google.com/maps/search/Iquitos" target="_blank" rel="noopener" data-i18n="footer.map">Mapa de Iquitos ↗</a></p>
+    </div>
+    <div>
+      <h3>Explora</h3>
+      <p>Hospedaje · Recreación · Restaurantes · Mercados</p>
+    </div>
+  </div>
+  <div class="container footer-bottom" data-i18n="footer.bottom">Iquitos Turístico · Una guía para descubrir y crecer</div>
+</footer>
+
+<!-- Esquina: historia / bienvenida -->
+<div class="corner-tools">
+  <button class="corner-btn btn-history" id="btn-history" type="button"><span aria-hidden="true">👋</span> <span>Historia y bienvenida</span></button>
+</div>
+
+<div class="modal" id="modal-historia" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card">
+    <button class="modal-close" type="button" data-close aria-label="Cerrar / Close">×</button>
+    <div class="modal-photos">
+      <img src="assets/bienvenida.jpg" alt="Iquitos, Amazonía peruana" data-i18n-alt="modal.alt">
+      <img src="assets/hospedaje-extra.jpg" alt="Hospedaje en Iquitos" data-i18n-alt="modal.alt2">
+    </div>
+    <div class="modal-content">
+      <a class="modal-volver" href="#inicio" data-close>← Volver al inicio</a>
+      <span class="tagline" data-i18n="modal.tagline">Bienvenido a Iquitos</span>
+      <h2 id="modal-title" data-i18n="modal.title">La puerta de entrada a la Amazonía</h2>
+      <p data-i18n="modal.p1">Iquitos es la ciudad más grande del mundo a la que no se puede llegar por carretera: solo se accede por río o por aire. Está en el noreste del Perú, a orillas del río Amazonas.</p>
+      <p data-i18n="modal.p2">Fundada en 1750 como una misión jesuita, creció durante el auge del caucho. Todavía se pueden ver edificios de esa época en el Malecón Tarapacá.</p>
+      <p data-i18n="modal.p3">Hoy es el punto de partida hacia la Reserva Nacional Pacaya Samiria, los mercados flotantes y una cocina única. Esta guía nace para que sus negocios también sean parte del camino.</p>
+      <a class="btn btn-green" href="#categorias" data-close data-i18n="modal.cta">Explorar categorías 🌿</a>
+    </div>
+  </div>
+</div>
+
+<script src="datos.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var LANG = "es";
+  var extra = [];
+
+  function t(key) {
+    var d = I18N[LANG] || I18N.es;
+    if (d[key] != null) return d[key];
+    return I18N.es[key] != null ? I18N.es[key] : key;
+  }
+  function catLabel(c) { return (CATS[c] && CATS[c].label[LANG]) || (CATS[c] && CATS[c].label.es) || c; }
+
+  function applyI18n() {
+    document.documentElement.lang = LANG;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) { el.innerHTML = t(el.dataset.i18nHtml); });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) { el.placeholder = t(el.dataset.i18nPlaceholder); });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (el) { el.alt = t(el.dataset.i18nAlt); });
+    render();
+  }
+
+  function cargar() {
+    try { var raw = localStorage.getItem("iquitos_turistico_lugares_v1"); var data = raw ? JSON.parse(raw) : []; return Array.isArray(data) ? data : []; }
+    catch (e) { return []; }
+  }
+  function todosLosLugares() { return extra.concat(BASE); }
+
+  function render() {
+    var todos = todosLosLugares();
+    document.getElementById("total-lugares").textContent = todos.length;
+    document.getElementById("total-categorias").textContent = Object.keys(CATS).length;
+    Object.keys(CATS).forEach(function (c) {
+      var n = todos.filter(function (l) { return l.categoria === c; }).length;
+      var el = document.getElementById("count-" + c);
+      if (el) el.textContent = n;
+    });
+  }
+
+  function elegirCategoria(q) {
+    var s = String(q || "").toLowerCase();
+    if (/hotel|hostal|aloj|hosped|resort|posada|suite/.test(s)) return "hospedaje";
+    if (/recre|parque|piscina|paseo|malec|plaza|familia|juego|zoolog|reserva/.test(s)) return "recreativo";
+    if (/restaur|comida|caf[eé]|picanter|ceviche|juane|plato|dulce/.test(s)) return "restaurantes";
+    if (/mercado|market|supermer|tienda|abarrot|mini/.test(s)) return "mercados";
+    return "todos";
+  }
+
+  document.getElementById("form-busqueda").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var q = document.getElementById("buscador").value.trim();
+    var cat = elegirCategoria(q);
+    var url = "categoria.html#cat=" + cat + (q ? "&q=" + encodeURIComponent(q) : "");
+    window.open(url, "_blank", "noopener");
+  });
+
+  /* --- Esquina: historia / bienvenida --- */
+  var modal = document.getElementById("modal-historia");
+  var lastFocus = null;
+  function abrirModal() {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    modal.querySelector(".modal-close").focus();
+  }
+  function cerrarModal() {
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function irAHistoria() {
+    window.location.href = "historia.html";
+  }
+  document.getElementById("btn-history").addEventListener("click", irAHistoria);
+  modal.addEventListener("click", function (e) { if (e.target.closest("[data-close]")) cerrarModal(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) cerrarModal(); });
+  extra = cargar();
+  applyI18n();
+})();
+</script>
+<script src="mapa.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>
